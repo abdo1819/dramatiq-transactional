@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dramatiq-transactional"
+version = "0.1.0a1"
+description = "Transactional SQL outbox publication through native Dramatiq brokers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["dramatiq>=2.0,<2.1", "SQLAlchemy>=2.0.45,<2.1"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+mssql = ["pyodbc>=5,<6"]
+redis = ["dramatiq[redis]>=2.0,<2.1"]
+test = ["pytest>=8", "build>=1", "twine>=6", "ruff>=0.17"]
+
+[project.scripts]
+dramatiq-transactional = "dramatiq_transactional.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dramatiq_transactional*"]
+
+[tool.pytest.ini_options]
+markers = ["mssql: requires isolated MSSQL_TEST_URL", "redis: requires isolated REDIS_TEST_URL"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

@@ -1,0 +1,125 @@
+# dramatiq-transactional
+
+An **unpublished alpha prototype** for transactional task publication through native Dramatiq Redis. SQL Server stores task intentions in the same transaction as business data; a bounded relay publishes committed intentions. Native Dramatiq workers handle execution and retries.
+
+This implements publication-only Mode B from the architecture investigation. It does not implement recoverable execution, exactly-once effects, PostgreSQL, RabbitMQ, async SQLAlchemy, or transparent actor `.send()` capture. The existing `dramatiq-mssql` direct SQL broker remains a separate package.
+
+## Install locally
+
+Python 3.10+ is targeted; validation currently covers Python 3.13 with Dramatiq 2.0.0, SQLAlchemy 2.0.45 and pyodbc 5.3.0. Other Python versions are unverified. Dramatiq and SQLAlchemy are conservatively restricted to 2.0.x pending compatibility testing.
+
+```bash
+python -m pip install -e '.[mssql,redis]'
+```
+
+Install Microsoft ODBC Driver 18 separately. SQL Server 2022 is tested. Azure SQL Database is an architectural target; it has not been deployed or validated there. SQL compatibility level 130+ is required for `OPENJSON`. SQLite is a development reference for transaction tests, not a supported production backend.
+
+## Schedule inside your existing transaction
+
+```python
+import dramatiq
+from dramatiq.brokers.redis import RedisBroker
+import redis
+from sqlalchemy import create_engine, text
+from dramatiq_transactional import (
+    RedisTransport, Relay, SQLAlchemyStorage, TransactionalScheduler,
+)
+
+engine = create_engine(database_url, pool_pre_ping=True, hide_parameters=True)
+native = RedisBroker(client=redis.Redis.from_url(
+    redis_url, socket_timeout=5, socket_connect_timeout=5,
+))
+dramatiq.set_broker(native)  # Configure before actor declarations.
+storage = SQLAlchemyStorage(engine)
+scheduler = TransactionalScheduler(storage)
+
+@dramatiq.actor(max_retries=3)
+def analyze_document(document_id):
+    ...
+
+storage.check_schema()  # Startup check; provision separately first.
+with engine.begin() as connection:
+    connection.execute(
+        text("UPDATE documents SET status=:status WHERE id=:id"),
+        {"status": "queued", "id": 42},
+    )
+    receipt = scheduler.send(analyze_document, 42, connection=connection)
+```
+
+A receipt identifies an inserted intent, provisional until the caller commits. Rollback removes it. There is no external publication inside this transaction. `analyze_document.send(42)` still publishes immediately through the native broker and is **not transactional**.
+
+For SQLAlchemy Sessions:
+
+```python
+from sqlalchemy.orm import Session
+
+with Session(engine) as session:
+    with session.begin():
+        session.add(document)
+        session.flush()  # Caller explicitly obtains the document ID.
+        scheduler.send(analyze_document, document.id, session=session)
+```
+
+The Session/Connection must use the exact engine supplied to storage in this prototype. Sessions bound to an existing Connection are supported. Multi-bind Sessions need an explicit connection, including Sessions with both default and mapper-specific binds. The guard relies on SQLAlchemy 2.0’s bind registry and fails closed if it is unavailable; custom routing Sessions should pass an explicit connection. Supply exactly one active synchronous transaction; autocommit is rejected. The library never commits, rolls back, closes, changes isolation or automatically retries the caller transaction. It does not implicitly flush a Session. Nested savepoint rollback behaves normally. After an INSERT error, the caller must roll back; there is no batch scheduling API or library savepoint in this version.
+
+For actor options, construct a standard `actor.message_with_options(...)` and pass it to `scheduler.enqueue(message, connection=..., delay=milliseconds)`. `send` reserves `connection`, `session` and `delay`; use the message API if the actor needs keywords with those names. Initial delays remain in SQL until due. Native execution retries and their delays stay in Redis. Message timestamps and logical IDs are preserved. Producer, relay and worker must use the same Dramatiq encoder configuration; this version does not negotiate codecs.
+
+## Provision and run
+
+Set `TRANSACTIONAL_DATABASE_URL` in the environment; never commit credentials. Use encrypted verified SQL connections in deployment. The test compose file deliberately uses disposable local credentials and certificate trust, not a production connection recipe.
+
+```bash
+dramatiq-transactional init
+```
+
+This explicitly applies schema version 1 using a deployment principal with DDL privileges. Runtime scheduling never creates tables. Producers need INSERT permission; relays need SELECT/UPDATE/DELETE on the outbox and SELECT on its version table. Startup schema inspection may also require metadata visibility. Custom schemas must already exist. Do not run production workers as the provisioning user.
+
+Use the [example actor module](examples/tasks.py) and set `REDIS_URL`:
+
+```bash
+# Run in separate processes, with this repository on PYTHONPATH.
+dramatiq examples.tasks
+dramatiq-transactional relay examples.tasks:make_relay
+```
+
+The factory returns a `Relay` using the same store and native broker configuration. Importing an actor module should not start an application server. In Dramatiq 2.0, timeout keywords alongside `RedisBroker(url=...)` do not configure the URL-created pool; an explicit Redis client avoids that trap. `RedisTransport` requires positive finite socket/connect timeouts.
+
+`durability="operator-declared-aof-always"` records an operator assertion, **not configuration verification or a replicated durability guarantee**. Configure AOF `appendfsync always` and no eviction yourself. `"command-accepted"` is the explicitly weaker alternative. The adapter invokes native enqueue; it does not reimplement Redis scripts or add replication acknowledgments.
+
+## Guarantees and failure behavior
+
+- Committed intentions remain discoverable until transport acceptance or an explicit terminal publication failure. Progress assumes SQL/Redis recover, fair polling and sufficient capacity.
+- Claims use short SQL transactions; network publication happens outside them. SQL Server uses atomic `UPDATE ... OUTPUT`, database-clock leases, fresh ownership tokens and stale-owner guards.
+- A crash after Redis accepts but before SQL settlement can publish the same logical message again. Redis assigns private delivery identities; the logical ID does not deduplicate actor execution. Make effects idempotent.
+- After SQL records `published`, Redis owns delivery. Losing accepted Redis data can lose the task; this mode does not reconstruct it from SQL. The retained row is publication history, not execution state.
+- Native workers have no library SQL operations. Native middleware controls actor retry exhaustion and dead letters. Publication poison rows are a separate `dead` state.
+- Unknown publication outcomes retry with exponential jittered backoff and no arbitrary attempt cap. Ordinary transport errors remain retryable. Custom transport adapters may raise `PermanentPublicationError` only for definitive rejections.
+- Ordering is not guaranteed across relays, queues, retries or worker threads. A transaction containing two tasks creates no execution dependency.
+
+The relay claims at most 256 items, bounded further by `max_inflight_bytes // max_payload_bytes`. The byte bound concerns encoded payloads from correctly configured producers; it is not a process RSS bound or protection against arbitrary direct SQL corruption. Use the same payload configuration across producers and relays. Batch settlement and renewal use SQL Server JSON sets, avoiding per-message commits and the 2,100-parameter limit. Publication remains one native call per message.
+
+A heartbeat renews the claimed batch during publication. Loss of ownership stops further sends where observable; any ambiguous in-flight send can still duplicate. On SIGINT/SIGTERM the relay stops claiming, finishes the current native call and settles known outcomes. Unsent claims recover by lease expiry. Finite socket/query timeouts are required; Python cannot forcibly cancel arbitrary blocking third-party transport code. SQL connection-establishment timeouts must also be configured in the SQLAlchemy engine/driver. Database failures exit the main loop for supervisor restart. Long outages accumulate durable rows: monitor backlog and disk/log space and apply admission limits at the application boundary.
+
+## Operations and limits
+
+`storage.snapshot()` exposes state counts and the oldest unpublished timestamp. `relay.stats` contains claimed/accepted/unknown/rejected/settled/stale counts, lease errors and the last progress monotonic time. These are process-local diagnostics, not a production metrics exporter. Distinguish process liveness from SQL/Redis readiness and queue progress.
+
+Inspect retained rows with restricted administrative access. Only bounded error codes are persisted by the relay; it does not store exception messages. Caller-owned SQL exceptions follow the application's engine/logging configuration; use `hide_parameters=True` and avoid logging sensitive payloads. There is no HTTP health server or administrative replay command yet.
+
+`storage.cleanup(retention_seconds=..., limit=...)` deletes a bounded batch of old published rows. Dead rows are retained for investigation. Automatic retention scheduling is not implemented. Development downgrade uses `drop_empty_schema()` and refuses retained intents. Stop all producers/relays before downgrade; it is not a live rolling migration mechanism. This is a new version-1 schema with no upgrade path from another project's outbox.
+
+This alpha has no deduplication-key API, tenant fairness, broker circuit breaker, bulk producer insert API, HA certification, package release workflow or COE integration. Those remain explicit follow-up work. It is not production ready.
+
+## Validate
+
+```bash
+python -m pytest tests -q  # Reference tests; service tests skip without URLs.
+docker compose -p dramatiq-transactional-validation -f validation/compose.yml up -d
+python validation/run.py --junitxml=validation/results-rcsi-off.xml
+python validation/run.py --rcsi --junitxml=validation/results-rcsi-on.xml
+docker compose -p dramatiq-transactional-validation -f validation/compose.yml down -v
+```
+
+`validation/run.py` creates only a dedicated local test database on port 22433 and uses isolated Redis on port 27379. Each test has unique tables/namespaces. It never flushes COE Redis or connects to COE SQL. For independently provisioned services, set `MSSQL_TEST_URL` and `REDIS_TEST_URL` and use `pytest --require-services`.
+
+See [VALIDATION.md](VALIDATION.md) for observed results and remaining gates, and [DESIGN.md](DESIGN.md) for the implemented protocol and next steps.

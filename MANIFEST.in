@@ -1,0 +1,4 @@
+include DESIGN.md VALIDATION.md
+recursive-include examples *.py
+recursive-include tests *.py
+recursive-include validation *.py *.yml *.json *.xml

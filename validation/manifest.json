@@ -1,0 +1,102 @@
+{
+  "recorded_on": "2026-12-01",
+  "scope": "Alpha correctness tests; no performance or managed-service certification",
+  "files": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "sha256": "8590f376571da9eff9eb21186904d2dfc575e1a5cf50e478825e073d618c3747"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "851df9209e82dcd9aec3e871f5a3d2be7bd27fdc88a494b5a6caa1f0f06d39ac"
+    },
+    {
+      "path": "MANIFEST.in",
+      "sha256": "d4e53a85760706feed61772db6552a0960e70b3633140c75ce40ee9c0a2f8855"
+    },
+    {
+      "path": "README.md",
+      "sha256": "7ed146f802935f32bde2854ca12b9001debd96253e9a51988b8f4fcf31425ee5"
+    },
+    {
+      "path": "VALIDATION.md",
+      "sha256": "86267515847ae4422cff9e39068fe8e87040c597adbc8a84e61a7725a3104e08"
+    },
+    {
+      "path": "dramatiq_transactional/__init__.py",
+      "sha256": "4e88b459477dff00e16a0b3fdaf1e5551859fb716b39faaf79de40ac38a46106"
+    },
+    {
+      "path": "dramatiq_transactional/cli.py",
+      "sha256": "c0d4302681048dcce98cd7e1047c509ad65748bad6b4c1ae41f9313c1e476c88"
+    },
+    {
+      "path": "dramatiq_transactional/relay.py",
+      "sha256": "bf8ae2a584073254d3bfdfe7ec6356e1a0b985af89f4da5d84cbc81cfe8a3728"
+    },
+    {
+      "path": "dramatiq_transactional/scheduler.py",
+      "sha256": "5f80bb55fe99818e58c3667386023a746f4691dc03a09936ab0277818e31a185"
+    },
+    {
+      "path": "dramatiq_transactional/storage.py",
+      "sha256": "fd0656bf415c3db267a02f2f8a0dd3883cf8a79b45bb6c7eb853ca7c3aa43c6c"
+    },
+    {
+      "path": "dramatiq_transactional/transport.py",
+      "sha256": "97ec288b40a70ee8a56fb2212ea8c2c6dbee29d629fe8566b75d554fcbdb039e"
+    },
+    {
+      "path": "dramatiq_transactional/types.py",
+      "sha256": "54c663ba51f9820d108706685cbfbb06ad3bb9d1f39c749e6f4958f9097331a4"
+    },
+    {
+      "path": "examples/tasks.py",
+      "sha256": "3cce2c02e4e507acb1c74409d913ab98fedde1ddd1e71de66f53be125ccf7114"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "e24f726f1fff004835fc370506d6c209dcd481e211bddaef97cc14b5ed3675ba"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "a8e02e84390c4657da9b8772c093d254532c846fa6e5403082d1969750486e17"
+    },
+    {
+      "path": "tests/test_redis.py",
+      "sha256": "4642b46b773456dff8babc57d5103a9d560a92cf13b66fca2bee30400c387d7e"
+    },
+    {
+      "path": "tests/test_relay.py",
+      "sha256": "06b214700d648279faead316d784b3589bfc767d9702f18b513ad6f87d8ae9e6"
+    },
+    {
+      "path": "tests/test_transactions.py",
+      "sha256": "e48b9eb622150309b38d6a89d4d9a01d8a97f2c29c0b5bd00d07c8e622882ee3"
+    },
+    {
+      "path": "validation/compose.yml",
+      "sha256": "7c64117c7102d2810941771ddafefec94742210d1a4330fe9b7c7c58268c14a8"
+    },
+    {
+      "path": "validation/describe_services.py",
+      "sha256": "70bdd708a1c03df3bfa126b5d8cd226a325e06ed14033f31e58e991aeabca540"
+    },
+    {
+      "path": "validation/environment.json",
+      "sha256": "e6c42b234092ce77eb0ad87632e93b085b2b914ec16161107acb264d722a8856"
+    },
+    {
+      "path": "validation/results-rcsi-off.xml",
+      "sha256": "85b962c537c876d84b02eca3da022018e2c3fd5764c541da5f44be23c19bf355"
+    },
+    {
+      "path": "validation/results-rcsi-on.xml",
+      "sha256": "d66d5e3034aa384368f87c6ba476b8f0acb5e4bb02698347bb8f9a1fb8d3c6a9"
+    },
+    {
+      "path": "validation/run.py",
+      "sha256": "d338b66d1fd0da25ff2e1483d8f1b86a8fc227dd4dddfc4a2723b12384ebd22e"
+    }
+  ]
+}

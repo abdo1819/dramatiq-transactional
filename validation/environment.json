@@ -1,0 +1,24 @@
+{
+  "python": "3.13.2",
+  "packages": {
+    "dramatiq": "2.0.0",
+    "SQLAlchemy": "2.0.45",
+    "pyodbc": "5.3.0",
+    "redis": "6.4.0",
+    "pytest": "9.0.2"
+  },
+  "sql_server": {
+    "version": "16.0.4250.1",
+    "edition": "Developer Edition (64-bit)"
+  },
+  "rcsi": {
+    "dramatiq_transactional_test": false,
+    "dramatiq_transactional_test_rcsi": true
+  },
+  "redis": {
+    "version": "7.4.5",
+    "appendonly": "yes",
+    "appendfsync": "always",
+    "maxmemory-policy": "noeviction"
+  }
+}

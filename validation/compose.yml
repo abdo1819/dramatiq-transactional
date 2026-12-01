@@ -1,0 +1,21 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server@sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905
+    environment:
+      ACCEPT_EULA: 'Y'
+      MSSQL_SA_PASSWORD: 'Disposable_transactional_83!'
+      MSSQL_MEMORY_LIMIT_MB: '2048'
+    ports: ['127.0.0.1:22433:1433']
+    volumes: ['sql-data:/var/opt/mssql']
+    cpus: 2
+    mem_limit: 3g
+  redis:
+    image: redis@sha256:0c0142c3cd69bc030ea09fecfa1c1c0c7d0e7d6081be6bb4957804f23d2cf57a
+    command: ['redis-server', '--appendonly', 'yes', '--appendfsync', 'always', '--save', '', '--maxmemory', '256mb', '--maxmemory-policy', 'noeviction']
+    ports: ['127.0.0.1:27379:6379']
+    volumes: ['redis-data:/data']
+    cpus: 2
+    mem_limit: 1g
+volumes:
+  sql-data:
+  redis-data:
