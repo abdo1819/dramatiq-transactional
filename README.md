@@ -1,18 +1,18 @@
 # dramatiq-transactional
 
-An **unpublished alpha prototype** for transactional task publication through native Dramatiq Redis. SQL Server stores task intentions in the same transaction as business data; a bounded relay publishes committed intentions. Native Dramatiq workers handle execution and retries.
+An **alpha library** for transactional task publication through native Dramatiq Redis. SQL Server stores task intentions in the same transaction as business data; a bounded relay publishes committed intentions. Native Dramatiq workers handle execution and retries.
 
 This implements publication-only Mode B from the architecture investigation. It does not implement recoverable execution, exactly-once effects, PostgreSQL, RabbitMQ, async SQLAlchemy, or transparent actor `.send()` capture. The existing `dramatiq-mssql` direct SQL broker remains a separate package.
 
 ## Optimization follow-up
 
-[Alpha 2 optimization results](validation/OPTIMIZATION_REPORT.md) compare matched concurrency, connection reuse and bulk-insert candidates. The opt-in SQL-efficient profile completed 60,000 tasks at 100/s in ten minutes without accumulating backlog, with P95/P99 pickup around 113/139 ms. The earlier baseline also varied with host conditions; use the matched comparisons rather than attributing the entire historical difference to code.
+[Alpha 2 optimization results](https://github.com/abdo1819/dramatiq-transactional/blob/main/validation/OPTIMIZATION_REPORT.md) compare matched concurrency, connection reuse and bulk-insert candidates. The opt-in SQL-efficient profile completed 60,000 tasks at 100/s in ten minutes without accumulating backlog, with P95/P99 pickup around 113/139 ms. The earlier baseline also varied with host conditions; use the matched comparisons rather than attributing the entire historical difference to code.
 
-Idle scanning can be reduced from about one query/s to one per ten seconds with explicit same-process commit hints for responsive pickup. Missed hints retain the polling latency trade-off. Defaults and COE runtime remain unchanged; this package is still an unpublished alpha.
+Idle scanning can be reduced from about one query/s to one per ten seconds with explicit same-process commit hints for responsive pickup. Missed hints retain the polling latency trade-off. Defaults and COE runtime remain unchanged; this package is still an alpha.
 
 ## Historical live validation follow-up
 
-The [live validation report](validation/LIVE_REPORT.md) records real producer/relay process death, TCP interruptions, SQL/Redis restarts, a multi-process relay workload, and comparisons against AOF Redis and COE's richer lifecycle. Raw observations, SQL/CPU/log counters, backlog and reproduction scripts are retained.
+The [live validation report](https://github.com/abdo1819/dramatiq-transactional/blob/main/validation/LIVE_REPORT.md) records real producer/relay process death, TCP interruptions, SQL/Redis restarts, a multi-process relay workload, and comparisons against AOF Redis and COE's richer lifecycle. Raw observations, SQL/CPU/log counters, backlog and reproduction scripts are retained.
 
 All 60,000 tasks completed in the long test, but **one relay did not sustain 100 jobs/s**: it accumulated roughly a two-minute pickup tail. A short three-relay comparison improved latency at additional SQL cost. These findings are reasons to keep the package an alpha and profile bounded publication concurrency before deployment. COE's existing execution safeguards remain necessary.
 
@@ -116,7 +116,7 @@ dramatiq-transactional init
 
 This explicitly applies schema version 1 using a deployment principal with DDL privileges. Runtime scheduling never creates tables. Producers need INSERT permission; relays need SELECT/UPDATE/DELETE on the outbox and SELECT on its version table. Startup schema inspection may also require metadata visibility. Custom schemas must already exist. Do not run production workers as the provisioning user.
 
-Use the [example actor module](examples/tasks.py) and set `REDIS_URL`:
+Use the [example actor module](https://github.com/abdo1819/dramatiq-transactional/blob/main/examples/tasks.py) and set `REDIS_URL`:
 
 ```bash
 # Run in separate processes, with this repository on PYTHONPATH.
@@ -164,4 +164,6 @@ docker compose -p dramatiq-transactional-validation -f validation/compose.yml do
 
 `validation/run.py` creates only a dedicated local test database on port 22433 and uses isolated Redis on port 27379. Each test has unique tables/namespaces. It never flushes COE Redis or connects to COE SQL. For independently provisioned services, set `MSSQL_TEST_URL` and `REDIS_TEST_URL` and use `pytest --require-services`.
 
-See [VALIDATION.md](VALIDATION.md) for observed results and remaining gates, and [DESIGN.md](DESIGN.md) for the implemented protocol and next steps.
+See [VALIDATION.md](https://github.com/abdo1819/dramatiq-transactional/blob/main/VALIDATION.md) for observed results and remaining gates, and [DESIGN.md](https://github.com/abdo1819/dramatiq-transactional/blob/main/DESIGN.md) for the implemented protocol and next steps.
+
+Release preparation and PyPI trusted publishing are documented in [RELEASING.md](https://github.com/abdo1819/dramatiq-transactional/blob/main/RELEASING.md). Pushes never publish packages; the manual workflow defaults to verification only.

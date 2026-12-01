@@ -16,7 +16,13 @@ classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Pytho
 [project.optional-dependencies]
 mssql = ["pyodbc>=5,<6"]
 redis = ["dramatiq[redis]>=2.0,<2.1"]
-test = ["pytest>=8", "build>=1", "twine>=6", "ruff>=0.17"]
+test = ["pytest>=8", "build>=1", "twine>=6", "ruff==0.15.4"]
+
+[project.urls]
+Homepage = "https://github.com/abdo1819/dramatiq-transactional"
+Repository = "https://github.com/abdo1819/dramatiq-transactional"
+Issues = "https://github.com/abdo1819/dramatiq-transactional/issues"
+Changelog = "https://github.com/abdo1819/dramatiq-transactional/blob/main/CHANGELOG.md"
 
 [project.scripts]
 dramatiq-transactional = "dramatiq_transactional.cli:main"

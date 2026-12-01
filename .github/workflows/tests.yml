@@ -1,9 +1,21 @@
-name: Reference tests and packaging
-on: [push, pull_request]
+name: Test and package
+on:
+  push:
+  pull_request:
+  workflow_call:
+    inputs:
+      expected_version:
+        type: string
+        required: false
+        default: ''
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   reference:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.10', '3.13']
     steps:
@@ -15,5 +27,68 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m pytest tests -q
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: '3.10'
+            dependencies: minimum
+            rcsi_args: ''
+          - python: '3.13'
+            dependencies: latest
+            rcsi_args: '--rcsi'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Microsoft ODBC Driver 18
+        run: |
+          curl -fsSL https://packages.microsoft.com/config/ubuntu/24.04/packages-microsoft-prod.deb -o /tmp/microsoft.deb
+          sudo dpkg -i /tmp/microsoft.deb
+          sudo apt-get update
+          sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18 unixodbc-dev
+      - name: Install minimum validated dependencies
+        if: matrix.dependencies == 'minimum'
+        run: python -m pip install -c validation/requirements-live.txt -e '.[mssql,redis,test]'
+      - name: Install latest compatible dependencies
+        if: matrix.dependencies == 'latest'
+        run: python -m pip install -e '.[mssql,redis,test]'
+      - run: docker compose -p dramatiq-transactional-validation -f validation/compose.yml up -d
+      - run: python validation/run.py ${{ matrix.rcsi_args }} --junitxml=results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.python }}
+          path: results.xml
+          if-no-files-found: ignore
+      - if: always()
+        run: docker compose -p dramatiq-transactional-validation -f validation/compose.yml down -v
+  build:
+    needs: [reference, integration]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install build twine packaging
       - run: python -m build
-      - run: python -m twine check dist/*
+      - run: python -m twine check --strict dist/*
+      - run: python scripts/check_release.py
+        env:
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+      - name: Install the built wheel
+        run: |
+          python -m venv /tmp/wheel-smoke
+          /tmp/wheel-smoke/bin/python -m pip install dist/*.whl
+          cd /tmp
+          /tmp/wheel-smoke/bin/python -c 'import dramatiq_transactional; print(dramatiq_transactional.__file__)'
+          /tmp/wheel-smoke/bin/dramatiq-transactional --help
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist/*

@@ -1,0 +1,34 @@
+name: Prepare or publish PyPI release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Exact version already recorded in pyproject.toml'
+        required: true
+        default: '0.1.0a2'
+        type: string
+      publish:
+        description: 'Upload to PyPI after verification (requires trusted publisher)'
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/tests.yml
+    with:
+      expected_version: ${{ inputs.version }}
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
