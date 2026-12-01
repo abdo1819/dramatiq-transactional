@@ -1,3 +1,5 @@
+The [alpha 2 optimization campaign](validation/OPTIMIZATION_REPORT.md) adds new APIs, matched before/after measurements, optimized fault recovery and expanded tests. Historical manifests below identify their recorded source commits and are not expected to match newer runtime files.
+
 # Alpha validation record
 
 Date: 2026-12-01. This section records the initial alpha correctness suite. A subsequent [live failure/performance campaign](validation/LIVE_REPORT.md) adds direct process/network/restart tests and measured performance. The library remains an unpublished alpha, not production certified.

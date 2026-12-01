@@ -24,7 +24,7 @@ The relay holds no SQL transaction while invoking native Redis publication. Clai
 
 Ambiguity between Redis acceptance and SQL settlement is unavoidable here. Crash recovery may republish the same logical ID; native Redis assigns a new private delivery identity. Fencing protects SQL state, not arbitrary external side effects. A lost publication response is treated as unknown, never as proof that Redis rejected the message.
 
-Each Relay instance runs one loop and holds at most one bounded claimed batch, with sequential native publication. Multiple relay processes coordinate through SQL claims. READPAST may return short or empty batches under contention; discovery retries through polling. There is no global FIFO or guaranteed fairness between tenants in this version.
+Each Relay instance runs one loop and holds at most one bounded claimed batch, with sequential native publication by default and optional bounded concurrent calls. Multiple relay processes coordinate through SQL claims. READPAST may return short or empty batches under contention; discovery retries through polling. There is no global FIFO or guaranteed fairness between tenants in this version.
 
 Shutdown stops claiming/sending additional messages after the stop flag is observed. Known outcomes settle; unattempted and uncertain claims remain recoverable by expiry. An outstanding native call cannot be forcibly interrupted by this library. Timeouts and a supervisor are part of deployment.
 
@@ -49,3 +49,7 @@ COE must retain its generation ownership, execution recovery and chat replay pol
 5. Add async SQLAlchemy only with an awaited API and cancellation tests. Investigate scoped send capture and tracked execution separately.
 
 These gates determine release readiness. The existence of a wheel does not imply the library is ready for production or PyPI publication.
+
+## Alpha 2 optimization boundary
+
+Bounded native publication, savepoint-protected producer batches, optional private connection reuse and explicit wake hints now have measured evidence in validation/OPTIMIZATION_REPORT.md. These optimize Mode B without adding SQL worker ownership or changing COE. The low-SQL profile trades a small batching delay for fewer transactions; low-latency and bulk profiles are separate choices. Defaults remain conservative.

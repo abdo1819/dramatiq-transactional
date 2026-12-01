@@ -262,11 +262,14 @@ def relay_process(
     release=None,
     sql_port=22433,
     redis_port=27379,
+    script="live_relay.py",
 ):
+    if script not in {"live_relay.py", "optimized_relay.py"}:
+        raise ValueError("Unknown validation relay")
     env = dict(os.environ, PYTHONPATH=str(ROOT))
     args = [
         os.sys.executable,
-        str(ROOT / "validation/live_relay.py"),
+        str(ROOT / "validation" / script),
         "--table",
         store.rows.name,
         "--namespace",

@@ -4,7 +4,13 @@ An **unpublished alpha prototype** for transactional task publication through na
 
 This implements publication-only Mode B from the architecture investigation. It does not implement recoverable execution, exactly-once effects, PostgreSQL, RabbitMQ, async SQLAlchemy, or transparent actor `.send()` capture. The existing `dramatiq-mssql` direct SQL broker remains a separate package.
 
-## Live validation follow-up
+## Optimization follow-up
+
+[Alpha 2 optimization results](validation/OPTIMIZATION_REPORT.md) compare matched concurrency, connection reuse and bulk-insert candidates. The opt-in SQL-efficient profile completed 60,000 tasks at 100/s in ten minutes without accumulating backlog, with P95/P99 pickup around 113/139 ms. The earlier baseline also varied with host conditions; use the matched comparisons rather than attributing the entire historical difference to code.
+
+Idle scanning can be reduced from about one query/s to one per ten seconds with explicit same-process commit hints for responsive pickup. Missed hints retain the polling latency trade-off. Defaults and COE runtime remain unchanged; this package is still an unpublished alpha.
+
+## Historical live validation follow-up
 
 The [live validation report](validation/LIVE_REPORT.md) records real producer/relay process death, TCP interruptions, SQL/Redis restarts, a multi-process relay workload, and comparisons against AOF Redis and COE's richer lifecycle. Raw observations, SQL/CPU/log counters, backlog and reproduction scripts are retained.
 
@@ -66,9 +72,39 @@ with Session(engine) as session:
         scheduler.send(analyze_document, document.id, session=session)
 ```
 
-The Session/Connection must use the exact engine supplied to storage in this prototype. Sessions bound to an existing Connection are supported. Multi-bind Sessions need an explicit connection, including Sessions with both default and mapper-specific binds. The guard relies on SQLAlchemy 2.0’s bind registry and fails closed if it is unavailable; custom routing Sessions should pass an explicit connection. Supply exactly one active synchronous transaction; autocommit is rejected. The library never commits, rolls back, closes, changes isolation or automatically retries the caller transaction. It does not implicitly flush a Session. Nested savepoint rollback behaves normally. After an INSERT error, the caller must roll back; there is no batch scheduling API or library savepoint in this version.
+The Session/Connection must use the exact engine supplied to storage in this prototype. Sessions bound to an existing Connection are supported. Multi-bind Sessions need an explicit connection, including Sessions with both default and mapper-specific binds. The guard relies on SQLAlchemy 2.0’s bind registry and fails closed if it is unavailable; custom routing Sessions should pass an explicit connection. Supply exactly one active synchronous transaction; autocommit is rejected. The library never commits, rolls back, closes, changes isolation or automatically retries the caller transaction. It does not implicitly flush a Session. Nested savepoint rollback behaves normally. After a single-enqueue INSERT error, the caller must roll back; single enqueue has no library savepoint; use the explicit batch API below for a locally atomic group.
 
 For actor options, construct a standard `actor.message_with_options(...)` and pass it to `scheduler.enqueue(message, connection=..., delay=milliseconds)`. `send` reserves `connection`, `session` and `delay`; use the message API if the actor needs keywords with those names. Initial delays remain in SQL until due. Native execution retries and their delays stay in Redis. Message timestamps and logical IDs are preserved. Producer, relay and worker must use the same Dramatiq encoder configuration; this version does not negotiate codecs.
+
+## Bounded publication and producer batches
+
+The new APIs remain opt-in; the default remains one publication call at a time.
+
+```python
+relay = Relay(storage, RedisTransport(native, durability="operator-declared-aof-always"),
+              publish_concurrency=4, reuse_connection=True, batch_delay=0.02)
+
+with engine.begin() as connection:
+    # Business changes belong in this same transaction.
+    scheduler.enqueue_many([
+        analyze_document.message(42),
+        analyze_document.message(43),
+    ], connection=connection)
+# Optional same-process latency hint, strictly after the outer commit:
+relay.wake()
+```
+
+`enqueue_many` accepts at most 256 messages and enforces `max_batch_bytes` (16 MiB by default, encoded payloads). It validates the whole input before SQL and uses a caller-owned connection savepoint. MSSQL inserts the batch through one typed OPENJSON statement, so parameter count does not grow with message count. The library does not flush a Session or commit the outer transaction. If SQL Server invalidates the entire transaction, the caller must still roll it back. Batch delay is shared by all messages in the producer batch. Separate business transactions are never silently combined.
+
+`publish_concurrency` caps simultaneous native calls and the executor queue. Custom transports and enqueue middleware must support concurrent calls; retain the default of one otherwise. Pool threads persist across batches. `relay.run` closes them on exit; users calling `run_once` with concurrency must call `relay.close()` after stopping. Construct a new relay after forking if publisher threads have already started. Parallel publication adds no ordering or exactly-once guarantee.
+
+`reuse_connection=True` keeps a private SQL connection in the relay's owning thread while committing each claim/settlement separately. It does not keep a SQL transaction open during publication. Heartbeats use a separate connection, and caller Sessions/Connections are never shared with publication threads. This reserves a pool slot; size the application pool for producers plus relay and heartbeat demand. Owned query timeouts are restored before return to the pool. A disconnect exits the relay for supervisor recovery; an ambiguous operation is not blindly retried.
+
+`batch_delay=0.02` waits after a short successful batch before the next claim, allowing arrivals to accumulate. Full batches are drained immediately. This can reduce SQL churn at the price of pickup latency; it is not a universal low-latency setting.
+
+For lower idle discovery load, increase `max_poll_interval` (for example, 10 seconds). `wake()` is a best-effort same-process hint; it is neither a distributed notification nor a durable scheduling mechanism. Missed hints and separate processes still depend on polling, so first pickup and scheduled-task lateness can approach the maximum polling interval. No after-commit hooks or savepoint callbacks are installed automatically. Shutdown observes its stop flag within approximately 100 ms while idle; in-flight native calls still require bounded client timeouts.
+
+SQLAlchemy Engines and Redis clients provide pools. Sharing individual SQL Connections/Sessions or Redis Pipeline objects between threads is not an optimization supported by this library. Native Redis publication still runs through Dramatiq's broker implementation.
 
 ## Provision and run
 
@@ -114,7 +150,7 @@ Inspect retained rows with restricted administrative access. Only bounded error 
 
 `storage.cleanup(retention_seconds=..., limit=...)` deletes a bounded batch of old published rows. Dead rows are retained for investigation. Automatic retention scheduling is not implemented. Development downgrade uses `drop_empty_schema()` and refuses retained intents. Stop all producers/relays before downgrade; it is not a live rolling migration mechanism. This is a new version-1 schema with no upgrade path from another project's outbox.
 
-This alpha has no deduplication-key API, tenant fairness, broker circuit breaker, bulk producer insert API, HA certification, package release workflow or COE integration. Those remain explicit follow-up work. It is not production ready.
+This alpha has no deduplication-key API, tenant fairness, broker circuit breaker, HA certification, package release workflow or COE integration. Those remain explicit follow-up work. It is not production ready.
 
 ## Validate
 

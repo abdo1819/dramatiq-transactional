@@ -1,0 +1,58 @@
+{
+  "recorded_at": "2026-12-01T19:17:59.160137+00:00",
+  "python": "3.13.2",
+  "packages": {
+    "dramatiq": "2.0.0",
+    "SQLAlchemy": "2.0.45",
+    "redis": "6.4.0",
+    "pyodbc": "5.3.0",
+    "sqlmodel": "0.0.27",
+    "pytest": "9.0.2",
+    "matplotlib": "3.10.8"
+  },
+  "host": {
+    "system": "Linux",
+    "release": "5.15.153.1-microsoft-standard-WSL2",
+    "logical_cpus": 20,
+    "note": "Shared WSL development host; unrelated COE services remained running"
+  },
+  "sql_server": {
+    "version": "16.0.4250.1",
+    "edition": "Developer Edition (64-bit)",
+    "compatibility_level": 160,
+    "is_read_committed_snapshot_on": true,
+    "delayed_durability_desc": "DISABLED"
+  },
+  "odbc_driver_version": "18.06.0002",
+  "redis": {
+    "maxmemory": "268435456",
+    "appendonly": "yes",
+    "maxmemory-policy": "noeviction",
+    "appendfsync": "always",
+    "version": "7.4.5"
+  },
+  "containers": {
+    "sql": {
+      "image": "mcr.microsoft.com/mssql/server@sha256:2dca9ee5cd5316952d9b6ef4a0c088ac95b55e3502accdda0fc12ad6ede7b905",
+      "cpu_quota_cores": 2.0,
+      "memory_limit_bytes": 3221225472,
+      "persistent_mounts": [
+        {
+          "type": "volume",
+          "destination": "/var/opt/mssql"
+        }
+      ]
+    },
+    "redis": {
+      "image": "redis@sha256:0c0142c3cd69bc030ea09fecfa1c1c0c7d0e7d6081be6bb4957804f23d2cf57a",
+      "cpu_quota_cores": 2.0,
+      "memory_limit_bytes": 1073741824,
+      "persistent_mounts": [
+        {
+          "type": "volume",
+          "destination": "/data"
+        }
+      ]
+    }
+  }
+}

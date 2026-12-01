@@ -25,4 +25,10 @@ def analyze_document(document_id):
 
 
 def make_relay():
-    return Relay(storage, RedisTransport(native, durability="operator-declared-aof-always"))
+    return Relay(
+        storage,
+        RedisTransport(native, durability="operator-declared-aof-always"),
+        publish_concurrency=4,
+        reuse_connection=True,
+        batch_delay=0.02,
+    )

@@ -1,0 +1,39 @@
+{
+  "profile": "baseline",
+  "seconds": 30.000122183000713,
+  "process_cpu_seconds": 0.0353021,
+  "process_cpu_percent_one_core": 0.11767318741122863,
+  "dbapi": {
+    "ping": {
+      "calls": 30,
+      "seconds": 0.025723459004439064,
+      "max_seconds": 0.002037263000602252
+    },
+    "set_isolation": {
+      "calls": 60,
+      "seconds": 0.021114040990141802,
+      "max_seconds": 0.0006995500007178634
+    },
+    "claim": {
+      "calls": 30,
+      "seconds": 0.017274256999371573,
+      "max_seconds": 0.0010353650013712468
+    },
+    "commit": {
+      "calls": 30,
+      "seconds": 0.009009660003357567,
+      "max_seconds": 0.0005300339998939307
+    },
+    "rollback": {
+      "calls": 30,
+      "seconds": 4.620700019586366e-05,
+      "max_seconds": 1.1754000297514722e-05
+    }
+  },
+  "idle_claims_per_second": 0.9999959272498969,
+  "driver_calls_per_second": 5.999975563499381,
+  "post_commit_to_publish_ms": [
+    603.2657400010066
+  ],
+  "transport": "recording adapter; isolates discovery delay"
+}

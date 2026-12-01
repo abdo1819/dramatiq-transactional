@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "name": "redis_tcp_diagnostic",
+      "committed": 12,
+      "unique_executed": 12,
+      "lost": 0,
+      "duplicate_executions": 0,
+      "recovery_seconds": 3.274,
+      "relay_exit_code": 1
+    },
+    {
+      "name": "redis_tcp_diagnostic",
+      "committed": 12,
+      "unique_executed": 12,
+      "lost": 0,
+      "duplicate_executions": 0,
+      "recovery_seconds": 0.712,
+      "relay_exit_code": 0
+    },
+    {
+      "name": "redis_tcp_diagnostic",
+      "committed": 12,
+      "unique_executed": 12,
+      "lost": 0,
+      "duplicate_executions": 0,
+      "recovery_seconds": 0.76,
+      "relay_exit_code": 0
+    },
+    {
+      "name": "redis_tcp_diagnostic",
+      "committed": 12,
+      "unique_executed": 12,
+      "lost": 0,
+      "duplicate_executions": 0,
+      "recovery_seconds": 0.756,
+      "relay_exit_code": 0
+    },
+    {
+      "name": "redis_tcp_diagnostic",
+      "committed": 12,
+      "unique_executed": 12,
+      "lost": 0,
+      "duplicate_executions": 0,
+      "recovery_seconds": 0.809,
+      "relay_exit_code": 0
+    }
+  ],
+  "errors": [
+    {
+      "relay_error_type": "StorageError",
+      "sqlstate": "08S01"
+    }
+  ]
+}

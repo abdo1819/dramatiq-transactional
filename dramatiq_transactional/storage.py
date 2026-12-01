@@ -8,7 +8,10 @@ from datetime import timedelta
 import json
 import os
 import re
+import threading
 from uuid import uuid4
+
+from dramatiq import Message
 
 from sqlalchemy import (
     BigInteger,
@@ -65,6 +68,7 @@ class SQLAlchemyStorage:
         schema=None,
         namespace="default",
         max_payload_bytes=1_048_576,
+        max_batch_bytes=16_777_216,
         query_timeout=10,
     ):
         if engine.dialect.name not in {"mssql", "sqlite"}:
@@ -76,6 +80,8 @@ class SQLAlchemyStorage:
             raise ValueError("namespace must contain 1-100 characters")
         self.engine, self.namespace = engine, namespace
         self.max_payload_bytes = integer(max_payload_bytes, "max_payload_bytes", 1, 16_777_216)
+        self.max_batch_bytes = integer(max_batch_bytes, "max_batch_bytes", self.max_payload_bytes, 67_108_864)
+        self._local = threading.local()
         self.query_timeout = integer(query_timeout, "query_timeout", 1, 120)
         self._pid = os.getpid()
         self.mssql = engine.dialect.name == "mssql"
@@ -114,15 +120,47 @@ class SQLAlchemyStorage:
         self.sql_table = ".".join(quote(x) for x in (schema, table) if x)
 
     @contextmanager
-    def transaction(self):
+    def connection_scope(self):
+        """Private thread-local owned connection, without a long SQL transaction.
+
+        Does not reuse producer connections/Sessions or lend a connection to heartbeat/publisher threads.
+        """
         if os.getpid() != self._pid:
             self.engine.dispose(close=False)
+            self._local = threading.local()
             self._pid = os.getpid()
+        existing = getattr(self._local, "connection", None)
+        if existing is not None:
+            yield existing
+            return
         try:
             with self.engine.connect() as conn:
+                raw = None
+                previous_timeout = None
                 if self.mssql:
                     conn = conn.execution_options(isolation_level="READ COMMITTED")
-                    conn.connection.driver_connection.timeout = self.query_timeout
+                    raw = conn.connection.driver_connection
+                    previous_timeout = raw.timeout
+                    raw.timeout = self.query_timeout
+                self._local.connection = conn
+                try:
+                    yield conn
+                finally:
+                    self._local.connection = None
+                    if raw is not None:
+                        try:
+                            raw.timeout = previous_timeout
+                        except DBAPIError:
+                            pass
+                        except Exception:
+                            pass  # Disconnected DBAPI handles may already be closed.
+        except DBAPIError:
+            raise StorageError("Database operation failed; transaction outcome may be unknown") from None
+
+    @contextmanager
+    def transaction(self):
+        try:
+            with self.connection_scope() as conn:
                 with conn.begin():
                     yield conn
         except DBAPIError:
@@ -203,8 +241,9 @@ EXEC @r=sys.sp_getapplock @Resource=:resource,@LockMode='Exclusive',
     def _now(self, conn):
         return conn.execute(select(func.current_timestamp())).scalar_one()
 
-    def enqueue(self, message, *, connection=None, session=None, delay=0):
-        integer(delay, "delay", 0, MAX_DELAY_MS)
+    def _prepare(self, message):
+        if not isinstance(message, Message):
+            raise TypeError("enqueue requires a Dramatiq Message")
         if not isinstance(message.message_id, str) or not 1 <= len(message.message_id) <= 128:
             raise ValueError("message_id must contain 1-128 characters")
         if not isinstance(message.queue_name, str) or not 1 <= len(message.queue_name) <= 128:
@@ -212,20 +251,73 @@ EXEC @r=sys.sp_getapplock @Resource=:resource,@LockMode='Exclusive',
         payload = message.encode()
         if len(payload) > self.max_payload_bytes:
             raise ValueError("Encoded message exceeds max_payload_bytes")
-        conn = self._caller_connection(connection, session)
-        values = dict(
+        return dict(
             namespace=self.namespace,
             intent_id=message.message_id,
             queue_name=message.queue_name,
             payload=payload,
         )
+
+    def enqueue(self, message, *, connection=None, session=None, delay=0):
+        integer(delay, "delay", 0, MAX_DELAY_MS)
+        values = self._prepare(message)
+        conn = self._caller_connection(connection, session)
         if self.mssql:
             values["available_at"] = func.dateadd(text("millisecond"), delay, func.sysutcdatetime())
         elif delay:
             values["available_at"] = self._now(conn) + timedelta(milliseconds=delay)
-        # No transaction ownership or implicit Session flush; no external enqueue hooks.
         conn.execute(insert(self.rows).values(**values))
         return IntentReceipt(self.namespace, message.message_id)
+
+    def enqueue_many(self, messages, *, connection=None, session=None, delay=0):
+        """At most 256 intents, locally atomic under a caller-owned savepoint.
+
+        Prevalidates the entire batch. If SQL invalidates the outer transaction (e.g. XACT_ABORT),
+        the caller still must roll it back. No automatic retry, commit, or Session flush.
+        """
+        integer(delay, "delay", 0, MAX_DELAY_MS)
+        values = []
+        total = 0
+        for message in messages:
+            if len(values) >= 256:
+                raise ValueError("Producer batch cannot exceed 256 messages")
+            item = self._prepare(message)
+            total += len(item["payload"])
+            if total > self.max_batch_bytes:
+                raise ValueError("Producer batch exceeds max_batch_bytes")
+            values.append(item)
+        conn = self._caller_connection(connection, session)
+        if not values:
+            return []
+        if not self.mssql and not conn.connection.driver_connection.in_transaction:
+            # sqlite3 legacy mode does not BEGIN for SAVEPOINT or SELECT; releasing
+            # that first savepoint would otherwise commit despite caller rollback.
+            conn.exec_driver_sql("BEGIN")
+        # Connection.begin_nested avoids Session.begin_nested's unconditional ORM flush.
+        with conn.begin_nested():
+            if self.mssql:
+                items = json.dumps(
+                    [
+                        dict(
+                            intent_id=v["intent_id"],
+                            queue_name=v["queue_name"],
+                            payload_hex=v["payload"].hex(),
+                        )
+                        for v in values
+                    ]
+                )
+                conn.execute(
+                    text(f"""INSERT INTO {self.sql_table}
+ (namespace,intent_id,queue_name,payload,available_at)
+SELECT :ns,source.intent_id,source.queue_name,CONVERT(varbinary(max),source.payload_hex,2),
+ DATEADD(millisecond,:delay,SYSUTCDATETIME())
+FROM OPENJSON(:items) WITH (intent_id nvarchar(max),queue_name nvarchar(max),payload_hex varchar(max)) source;"""),
+                    dict(ns=self.namespace, delay=delay, items=items),
+                )
+            else:
+                available = self._now(conn) + timedelta(milliseconds=delay)
+                conn.execute(insert(self.rows), [dict(v, available_at=available) for v in values])
+        return [IntentReceipt(self.namespace, v["intent_id"]) for v in values]
 
     def claim(self, *, limit=64, lease_ms=60_000):
         integer(limit, "limit", 1, 256)

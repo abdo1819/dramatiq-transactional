@@ -1,0 +1,795 @@
+{
+  "performance_jobs": 96432,
+  "performance_trials": 25,
+  "fault_cases": 11,
+  "fault_committed": 4609,
+  "fault_duplicates": 17,
+  "fault_lost": 0,
+  "backlog": [
+    {
+      "seconds": 0,
+      "offered": 1,
+      "commit_returns": 0,
+      "completed": 0,
+      "offered_unfinished": 1,
+      "committed_unfinished": 0
+    },
+    {
+      "seconds": 10,
+      "offered": 1001,
+      "commit_returns": 1000,
+      "completed": 997,
+      "offered_unfinished": 4,
+      "committed_unfinished": 3
+    },
+    {
+      "seconds": 20,
+      "offered": 2001,
+      "commit_returns": 2000,
+      "completed": 1997,
+      "offered_unfinished": 4,
+      "committed_unfinished": 3
+    },
+    {
+      "seconds": 30,
+      "offered": 3001,
+      "commit_returns": 3000,
+      "completed": 2996,
+      "offered_unfinished": 5,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 40,
+      "offered": 4001,
+      "commit_returns": 4000,
+      "completed": 3996,
+      "offered_unfinished": 5,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 50,
+      "offered": 5001,
+      "commit_returns": 5000,
+      "completed": 4996,
+      "offered_unfinished": 5,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 60,
+      "offered": 6001,
+      "commit_returns": 6000,
+      "completed": 5991,
+      "offered_unfinished": 10,
+      "committed_unfinished": 9
+    },
+    {
+      "seconds": 70,
+      "offered": 7001,
+      "commit_returns": 7000,
+      "completed": 6999,
+      "offered_unfinished": 2,
+      "committed_unfinished": 1
+    },
+    {
+      "seconds": 80,
+      "offered": 8001,
+      "commit_returns": 8000,
+      "completed": 7998,
+      "offered_unfinished": 3,
+      "committed_unfinished": 2
+    },
+    {
+      "seconds": 90,
+      "offered": 9001,
+      "commit_returns": 9000,
+      "completed": 8996,
+      "offered_unfinished": 5,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 100,
+      "offered": 10001,
+      "commit_returns": 10000,
+      "completed": 9998,
+      "offered_unfinished": 3,
+      "committed_unfinished": 2
+    },
+    {
+      "seconds": 110,
+      "offered": 11001,
+      "commit_returns": 10999,
+      "completed": 10995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 120,
+      "offered": 12001,
+      "commit_returns": 11999,
+      "completed": 11988,
+      "offered_unfinished": 13,
+      "committed_unfinished": 11
+    },
+    {
+      "seconds": 130,
+      "offered": 13001,
+      "commit_returns": 12999,
+      "completed": 12992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 140,
+      "offered": 14001,
+      "commit_returns": 14000,
+      "completed": 13993,
+      "offered_unfinished": 8,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 150,
+      "offered": 15001,
+      "commit_returns": 15000,
+      "completed": 14994,
+      "offered_unfinished": 7,
+      "committed_unfinished": 6
+    },
+    {
+      "seconds": 160,
+      "offered": 16001,
+      "commit_returns": 16000,
+      "completed": 15996,
+      "offered_unfinished": 5,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 170,
+      "offered": 17001,
+      "commit_returns": 17000,
+      "completed": 16998,
+      "offered_unfinished": 3,
+      "committed_unfinished": 2
+    },
+    {
+      "seconds": 180,
+      "offered": 18001,
+      "commit_returns": 18000,
+      "completed": 17995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 5
+    },
+    {
+      "seconds": 190,
+      "offered": 19001,
+      "commit_returns": 19000,
+      "completed": 18995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 5
+    },
+    {
+      "seconds": 200,
+      "offered": 20001,
+      "commit_returns": 19999,
+      "completed": 19992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 210,
+      "offered": 21001,
+      "commit_returns": 20999,
+      "completed": 20992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 220,
+      "offered": 22001,
+      "commit_returns": 21999,
+      "completed": 21992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 230,
+      "offered": 23001,
+      "commit_returns": 22999,
+      "completed": 22992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 240,
+      "offered": 24001,
+      "commit_returns": 23999,
+      "completed": 23989,
+      "offered_unfinished": 12,
+      "committed_unfinished": 10
+    },
+    {
+      "seconds": 250,
+      "offered": 25001,
+      "commit_returns": 24999,
+      "completed": 24992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 260,
+      "offered": 26001,
+      "commit_returns": 25999,
+      "completed": 25992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 270,
+      "offered": 27001,
+      "commit_returns": 26999,
+      "completed": 26996,
+      "offered_unfinished": 5,
+      "committed_unfinished": 3
+    },
+    {
+      "seconds": 280,
+      "offered": 28001,
+      "commit_returns": 27999,
+      "completed": 27995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 290,
+      "offered": 29001,
+      "commit_returns": 29000,
+      "completed": 28994,
+      "offered_unfinished": 7,
+      "committed_unfinished": 6
+    },
+    {
+      "seconds": 300,
+      "offered": 30001,
+      "commit_returns": 29999,
+      "completed": 29995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 310,
+      "offered": 31001,
+      "commit_returns": 30999,
+      "completed": 30992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 320,
+      "offered": 32001,
+      "commit_returns": 31999,
+      "completed": 31990,
+      "offered_unfinished": 11,
+      "committed_unfinished": 9
+    },
+    {
+      "seconds": 330,
+      "offered": 33001,
+      "commit_returns": 33000,
+      "completed": 32991,
+      "offered_unfinished": 10,
+      "committed_unfinished": 9
+    },
+    {
+      "seconds": 340,
+      "offered": 34001,
+      "commit_returns": 33998,
+      "completed": 33993,
+      "offered_unfinished": 8,
+      "committed_unfinished": 5
+    },
+    {
+      "seconds": 350,
+      "offered": 35001,
+      "commit_returns": 35000,
+      "completed": 34991,
+      "offered_unfinished": 10,
+      "committed_unfinished": 9
+    },
+    {
+      "seconds": 360,
+      "offered": 36001,
+      "commit_returns": 36000,
+      "completed": 35992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 8
+    },
+    {
+      "seconds": 370,
+      "offered": 37001,
+      "commit_returns": 37000,
+      "completed": 36990,
+      "offered_unfinished": 11,
+      "committed_unfinished": 10
+    },
+    {
+      "seconds": 380,
+      "offered": 38001,
+      "commit_returns": 37999,
+      "completed": 37992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 390,
+      "offered": 39001,
+      "commit_returns": 38999,
+      "completed": 38995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 400,
+      "offered": 40001,
+      "commit_returns": 39999,
+      "completed": 39995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 410,
+      "offered": 41001,
+      "commit_returns": 40999,
+      "completed": 40994,
+      "offered_unfinished": 7,
+      "committed_unfinished": 5
+    },
+    {
+      "seconds": 420,
+      "offered": 42001,
+      "commit_returns": 41999,
+      "completed": 41990,
+      "offered_unfinished": 11,
+      "committed_unfinished": 9
+    },
+    {
+      "seconds": 430,
+      "offered": 43001,
+      "commit_returns": 42999,
+      "completed": 42992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 440,
+      "offered": 44001,
+      "commit_returns": 43999,
+      "completed": 43995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 4
+    },
+    {
+      "seconds": 450,
+      "offered": 45001,
+      "commit_returns": 44999,
+      "completed": 44993,
+      "offered_unfinished": 8,
+      "committed_unfinished": 6
+    },
+    {
+      "seconds": 460,
+      "offered": 46001,
+      "commit_returns": 46000,
+      "completed": 45993,
+      "offered_unfinished": 8,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 470,
+      "offered": 47001,
+      "commit_returns": 47000,
+      "completed": 46992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 8
+    },
+    {
+      "seconds": 480,
+      "offered": 48001,
+      "commit_returns": 47999,
+      "completed": 47992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 490,
+      "offered": 49001,
+      "commit_returns": 49000,
+      "completed": 48993,
+      "offered_unfinished": 8,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 500,
+      "offered": 50001,
+      "commit_returns": 49999,
+      "completed": 49991,
+      "offered_unfinished": 10,
+      "committed_unfinished": 8
+    },
+    {
+      "seconds": 510,
+      "offered": 51001,
+      "commit_returns": 50999,
+      "completed": 50996,
+      "offered_unfinished": 5,
+      "committed_unfinished": 3
+    },
+    {
+      "seconds": 520,
+      "offered": 52001,
+      "commit_returns": 51999,
+      "completed": 51991,
+      "offered_unfinished": 10,
+      "committed_unfinished": 8
+    },
+    {
+      "seconds": 530,
+      "offered": 53001,
+      "commit_returns": 53000,
+      "completed": 52993,
+      "offered_unfinished": 8,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 540,
+      "offered": 54001,
+      "commit_returns": 53999,
+      "completed": 53991,
+      "offered_unfinished": 10,
+      "committed_unfinished": 8
+    },
+    {
+      "seconds": 550,
+      "offered": 55001,
+      "commit_returns": 54999,
+      "completed": 54991,
+      "offered_unfinished": 10,
+      "committed_unfinished": 8
+    },
+    {
+      "seconds": 560,
+      "offered": 56001,
+      "commit_returns": 56000,
+      "completed": 55992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 8
+    },
+    {
+      "seconds": 570,
+      "offered": 57001,
+      "commit_returns": 57000,
+      "completed": 56995,
+      "offered_unfinished": 6,
+      "committed_unfinished": 5
+    },
+    {
+      "seconds": 580,
+      "offered": 58001,
+      "commit_returns": 57999,
+      "completed": 57992,
+      "offered_unfinished": 9,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 590,
+      "offered": 59001,
+      "commit_returns": 58999,
+      "completed": 58990,
+      "offered_unfinished": 11,
+      "committed_unfinished": 9
+    },
+    {
+      "seconds": 600,
+      "offered": 60000,
+      "commit_returns": 60000,
+      "completed": 59993,
+      "offered_unfinished": 7,
+      "committed_unfinished": 7
+    },
+    {
+      "seconds": 600.073,
+      "offered": 60000,
+      "commit_returns": 60000,
+      "completed": 60000,
+      "offered_unfinished": 0,
+      "committed_unfinished": 0
+    }
+  ],
+  "sustained": {
+    "mode": "outbox",
+    "profile": {
+      "publish_concurrency": 4,
+      "reuse_connection": true,
+      "batch_delay": 0.02
+    },
+    "dbapi": {
+      "ping": {
+        "calls": 60002,
+        "seconds": 39.450745888047095,
+        "max_seconds": 0.016097584000817733
+      },
+      "insert": {
+        "calls": 120000,
+        "seconds": 78.77963506722881,
+        "max_seconds": 0.151997143000699
+      },
+      "commit": {
+        "calls": 83498,
+        "seconds": 546.6703870461151,
+        "max_seconds": 0.03617441999995208
+      },
+      "rollback": {
+        "calls": 60002,
+        "seconds": 1.3473794129749876,
+        "max_seconds": 0.003450211999734165
+      },
+      "claim": {
+        "calls": 11750,
+        "seconds": 16.794911313965713,
+        "max_seconds": 0.09565498899974045
+      },
+      "settle": {
+        "calls": 11747,
+        "seconds": 19.93464312596734,
+        "max_seconds": 0.15235520900023403
+      },
+      "set_isolation": {
+        "calls": 2,
+        "seconds": 0.0006224130011105444,
+        "max_seconds": 0.0003115899999102112
+      },
+      "other": {
+        "calls": 3,
+        "seconds": 0.018668310001885402,
+        "max_seconds": 0.015356409001469729
+      }
+    },
+    "jobs": 60000,
+    "offered_rate": 100.0,
+    "relay_count": 1,
+    "worker_threads": 16,
+    "payload_bytes": 256,
+    "actor_seconds": 0,
+    "observation_seconds": 600.0733017109997,
+    "jobs_per_second": 99.98778454052352,
+    "admitted_per_second": 99.99999236383395,
+    "enqueue_to_start_ms": {
+      "p50": 65.089,
+      "p95": 112.601,
+      "p99": 139.123
+    },
+    "end_to_end_ms": {
+      "p50": 65.089,
+      "p95": 112.601,
+      "p99": 139.123
+    },
+    "sql": {
+      "statements": 143498,
+      "commits": 83497
+    },
+    "sql_log_bytes": 541450240,
+    "sql_container_cpu_percent_of_one_core": 36.833005998950405,
+    "cpu_window_seconds": 600.1806070519997,
+    "business_probe": {
+      "transactions": 11947,
+      "latency_ms": {
+        "p50": 9.007,
+        "p95": 17.679,
+        "p99": 23.721
+      },
+      "errors": 0
+    },
+    "lost": 0,
+    "duplicate_executions": 0,
+    "relay_stats": [
+      {
+        "claimed": 60100,
+        "accepted": 60100,
+        "unknown": 0,
+        "rejected": 0,
+        "settled": 60100,
+        "stale": 0,
+        "lease_errors": 0,
+        "last_progress_monotonic": 12160.145352414,
+        "claim_seconds": 74.40880824498709,
+        "publish_seconds": 525.488510487261,
+        "settle_seconds": 97.17004729185464,
+        "batches": 11750
+      }
+    ],
+    "profile_name": "coalesce"
+  },
+  "idle": [
+    {
+      "profile": "baseline",
+      "seconds": 30.000122183000713,
+      "process_cpu_seconds": 0.0353021,
+      "process_cpu_percent_one_core": 0.11767318741122863,
+      "dbapi": {
+        "ping": {
+          "calls": 30,
+          "seconds": 0.025723459004439064,
+          "max_seconds": 0.002037263000602252
+        },
+        "set_isolation": {
+          "calls": 60,
+          "seconds": 0.021114040990141802,
+          "max_seconds": 0.0006995500007178634
+        },
+        "claim": {
+          "calls": 30,
+          "seconds": 0.017274256999371573,
+          "max_seconds": 0.0010353650013712468
+        },
+        "commit": {
+          "calls": 30,
+          "seconds": 0.009009660003357567,
+          "max_seconds": 0.0005300339998939307
+        },
+        "rollback": {
+          "calls": 30,
+          "seconds": 4.620700019586366e-05,
+          "max_seconds": 1.1754000297514722e-05
+        }
+      },
+      "idle_claims_per_second": 0.9999959272498969,
+      "driver_calls_per_second": 5.999975563499381,
+      "post_commit_to_publish_ms": [
+        603.2657400010066
+      ],
+      "transport": "recording adapter; isolates discovery delay"
+    },
+    {
+      "profile": "reuse",
+      "seconds": 30.000193054998817,
+      "process_cpu_seconds": 0.03862560000000004,
+      "process_cpu_percent_one_core": 0.12875117146475829,
+      "dbapi": {
+        "claim": {
+          "calls": 30,
+          "seconds": 0.027625246000752668,
+          "max_seconds": 0.0017676340012258152
+        },
+        "commit": {
+          "calls": 30,
+          "seconds": 0.009334512003988493,
+          "max_seconds": 0.0005393200008256827
+        }
+      },
+      "idle_claims_per_second": 0.9999935648747839,
+      "driver_calls_per_second": 1.9999871297495677,
+      "post_commit_to_publish_ms": [
+        638.7774220002029
+      ],
+      "transport": "recording adapter; isolates discovery delay"
+    },
+    {
+      "profile": "slow",
+      "seconds": 30.000105511000584,
+      "process_cpu_seconds": 0.019969899999999985,
+      "process_cpu_percent_one_core": 0.06656609921814216,
+      "dbapi": {
+        "claim": {
+          "calls": 3,
+          "seconds": 0.002737083001193241,
+          "max_seconds": 0.000994848000118509
+        },
+        "commit": {
+          "calls": 3,
+          "seconds": 0.0013745289998041699,
+          "max_seconds": 0.0007662089992663823
+        }
+      },
+      "idle_claims_per_second": 0.09999964829790167,
+      "driver_calls_per_second": 0.19999929659580334,
+      "post_commit_to_publish_ms": [
+        2192.7314040003694
+      ],
+      "transport": "recording adapter; isolates discovery delay"
+    },
+    {
+      "profile": "hinted",
+      "seconds": 30.00017584899979,
+      "process_cpu_seconds": 0.026976900000000026,
+      "process_cpu_percent_one_core": 0.08992247290743612,
+      "dbapi": {
+        "claim": {
+          "calls": 3,
+          "seconds": 0.0030050069981371053,
+          "max_seconds": 0.0012204979993839515
+        },
+        "commit": {
+          "calls": 3,
+          "seconds": 0.0014592770021408796,
+          "max_seconds": 0.0007060000007186318
+        }
+      },
+      "idle_claims_per_second": 0.09999941384010323,
+      "driver_calls_per_second": 0.19999882768020646,
+      "post_commit_to_publish_ms": [
+        110.7087849995878,
+        88.03170300052443,
+        52.31662999904074,
+        60.31253099899914,
+        33.02146299938613,
+        96.23104000093008
+      ],
+      "transport": "recording adapter; isolates discovery delay"
+    }
+  ],
+  "burst": {
+    "sequential": {
+      "jobs_per_second": 279.9419026618827,
+      "p95_ms": 833.179,
+      "statements_per_task": 2.0400390625,
+      "commits_per_task": 1.0390625,
+      "ping_calls": 1066,
+      "isolation_calls": 82
+    },
+    "parallel4": {
+      "jobs_per_second": 326.6591819031307,
+      "p95_ms": 132.156,
+      "statements_per_task": 2.1005859375,
+      "commits_per_task": 1.099609375,
+      "ping_calls": 1128,
+      "isolation_calls": 206
+    },
+    "reuse": {
+      "jobs_per_second": 313.4637676376045,
+      "p95_ms": 93.971,
+      "statements_per_task": 2.1513671875,
+      "commits_per_task": 1.150390625,
+      "ping_calls": 1026,
+      "isolation_calls": 2
+    },
+    "coalesce": {
+      "jobs_per_second": 341.13149822024957,
+      "p95_ms": 199.551,
+      "statements_per_task": 2.0634765625,
+      "commits_per_task": 1.0615234375,
+      "ping_calls": 1026,
+      "isolation_calls": 2
+    },
+    "producer_batch64": {
+      "jobs_per_second": 612.1182325734974,
+      "p95_ms": 1493.154,
+      "statements_per_task": 0.09765625,
+      "commits_per_task": 0.0498046875,
+      "ping_calls": 18,
+      "isolation_calls": 2
+    },
+    "no_pre_ping": {
+      "jobs_per_second": 363.5785883390866,
+      "p95_ms": 124.139,
+      "statements_per_task": 2.0869140625,
+      "commits_per_task": 1.0859375,
+      "ping_calls": 0,
+      "isolation_calls": 178
+    }
+  },
+  "paced": {
+    "sequential": {
+      "completed_per_second": 99.97622142612747,
+      "p95_ms": 55.466499999999996,
+      "commits_per_task": 2.446833333333333
+    },
+    "parallel4": {
+      "completed_per_second": 99.92977554352088,
+      "p95_ms": 41.766999999999996,
+      "commits_per_task": 2.5341666666666667
+    },
+    "coalesce": {
+      "completed_per_second": 99.9125056881083,
+      "p95_ms": 73.6925,
+      "commits_per_task": 1.5858333333333334
+    }
+  }
+}

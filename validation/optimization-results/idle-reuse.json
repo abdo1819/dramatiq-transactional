@@ -1,0 +1,24 @@
+{
+  "profile": "reuse",
+  "seconds": 30.000193054998817,
+  "process_cpu_seconds": 0.03862560000000004,
+  "process_cpu_percent_one_core": 0.12875117146475829,
+  "dbapi": {
+    "claim": {
+      "calls": 30,
+      "seconds": 0.027625246000752668,
+      "max_seconds": 0.0017676340012258152
+    },
+    "commit": {
+      "calls": 30,
+      "seconds": 0.009334512003988493,
+      "max_seconds": 0.0005393200008256827
+    }
+  },
+  "idle_claims_per_second": 0.9999935648747839,
+  "driver_calls_per_second": 1.9999871297495677,
+  "post_commit_to_publish_ms": [
+    638.7774220002029
+  ],
+  "transport": "recording adapter; isolates discovery delay"
+}

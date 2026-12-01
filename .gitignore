@@ -11,3 +11,8 @@ dist/
 validation/live-results/performance.json
 validation/live-results/performance-single-producer.json
 validation/live-results/coe.json
+
+# Optimization raw data are retained as compressed evidence.
+validation/optimization-results/burst-*.json
+validation/optimization-results/paced-*.json
+validation/optimization-results/sustained-*.json

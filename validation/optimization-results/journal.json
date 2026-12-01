@@ -1,0 +1,127 @@
+[
+  {
+    "file": "burst-coalesce-0.json",
+    "seconds": 4.186094556998796,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-no_pre_ping-0.json",
+    "seconds": 3.8813490490010736,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-parallel4-0.json",
+    "seconds": 4.359367642999132,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-sequential-0.json",
+    "seconds": 4.93623294399913,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-producer_batch64-0.json",
+    "seconds": 2.8868648930001655,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-reuse-0.json",
+    "seconds": 4.565161881999302,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-coalesce-1.json",
+    "seconds": 4.704053281999222,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-producer_batch64-1.json",
+    "seconds": 3.0025660840001365,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-no_pre_ping-1.json",
+    "seconds": 4.117872580000039,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-reuse-1.json",
+    "seconds": 4.513409610999588,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-parallel4-1.json",
+    "seconds": 4.3382083529995725,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-sequential-1.json",
+    "seconds": 5.025583814998754,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-no_pre_ping-2.json",
+    "seconds": 4.040171922000809,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-coalesce-2.json",
+    "seconds": 4.394084497000222,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-parallel4-2.json",
+    "seconds": 4.691719790998832,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-reuse-2.json",
+    "seconds": 4.623823161999098,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-producer_batch64-2.json",
+    "seconds": 3.0909145699988585,
+    "exit_code": 0
+  },
+  {
+    "file": "burst-sequential-2.json",
+    "seconds": 5.3410391680008615,
+    "exit_code": 0
+  },
+  {
+    "file": "paced-coalesce-0.json",
+    "seconds": 31.35078880400033,
+    "exit_code": 0
+  },
+  {
+    "file": "paced-parallel4-0.json",
+    "seconds": 31.376956113999768,
+    "exit_code": 0
+  },
+  {
+    "file": "paced-sequential-0.json",
+    "seconds": 31.522520600999997,
+    "exit_code": 0
+  },
+  {
+    "file": "paced-parallel4-1.json",
+    "seconds": 31.393236263998915,
+    "exit_code": 0
+  },
+  {
+    "file": "paced-coalesce-1.json",
+    "seconds": 31.4277436400007,
+    "exit_code": 0
+  },
+  {
+    "file": "paced-sequential-1.json",
+    "seconds": 31.411061942999368,
+    "exit_code": 0
+  },
+  {
+    "file": "sustained-coalesce.json",
+    "seconds": 601.8200097040008,
+    "exit_code": 0
+  }
+]

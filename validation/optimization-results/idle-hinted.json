@@ -1,0 +1,29 @@
+{
+  "profile": "hinted",
+  "seconds": 30.00017584899979,
+  "process_cpu_seconds": 0.026976900000000026,
+  "process_cpu_percent_one_core": 0.08992247290743612,
+  "dbapi": {
+    "claim": {
+      "calls": 3,
+      "seconds": 0.0030050069981371053,
+      "max_seconds": 0.0012204979993839515
+    },
+    "commit": {
+      "calls": 3,
+      "seconds": 0.0014592770021408796,
+      "max_seconds": 0.0007060000007186318
+    }
+  },
+  "idle_claims_per_second": 0.09999941384010323,
+  "driver_calls_per_second": 0.19999882768020646,
+  "post_commit_to_publish_ms": [
+    110.7087849995878,
+    88.03170300052443,
+    52.31662999904074,
+    60.31253099899914,
+    33.02146299938613,
+    96.23104000093008
+  ],
+  "transport": "recording adapter; isolates discovery delay"
+}

@@ -12,6 +12,9 @@ class TransactionalScheduler:
             raise TypeError("enqueue requires a Dramatiq Message")
         return self.storage.enqueue(message, connection=connection, session=session, delay=delay)
 
+    def enqueue_many(self, messages, *, connection=None, session=None, delay=0):
+        return self.storage.enqueue_many(messages, connection=connection, session=session, delay=delay)
+
     def send(self, actor, *args, connection=None, session=None, delay=0, **kwargs):
         return self.enqueue(
             actor.message(*args, **kwargs), connection=connection, session=session, delay=delay
