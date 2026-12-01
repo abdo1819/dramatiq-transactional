@@ -7,3 +7,7 @@ build/
 dist/
 .venv/
 .env
+# Regenerated uncompressed raw data; compressed evidence is tracked.
+validation/live-results/performance.json
+validation/live-results/performance-single-producer.json
+validation/live-results/coe.json

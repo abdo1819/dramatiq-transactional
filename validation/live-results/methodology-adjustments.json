@@ -1,0 +1,18 @@
+{
+  "headline_policy": "Only complete measured trials from the final configuration enter headline comparisons. Diagnostic or manually interrupted trials are separated.",
+  "adjustments": [
+    "The initial cgroup-v2 CPU file was unavailable; collection changed to Docker Engine CPU counters before the measured campaign.",
+    "The initial Redis interruption harness checked for any pending row, which could be an untouched intent. Synchronization was corrected to wait for the actual transport_unknown outcome.",
+    "The first single-producer paced configuration did not maintain requested input. Its 18 completed diagnostic trials and source snapshot are archived; only its unchanged 15 burst trials are reused in the main report. Paced trials were rerun with four producer threads and at most 128 pending futures, retaining scheduled arrival timestamps.",
+    "One incomplete single-producer paced trial was manually interrupted while correcting admission. A short prefix of the first long-run attempt was interrupted to extend the completion drain allowance. Neither partial trial is included as completed evidence.",
+    "The final fault campaign reruns all cases, including restored-gate reconnection and response loss. Preliminary fault observations are archived separately and not added to final counts.",
+    "Headline tables use medians of per-trial quantiles and disclose that convention. Pooled tails are separate summary fields; raw per-task samples are retained."
+  ],
+  "limitations": [
+    "Shared WSL development host and storage; unrelated COE services remained running.",
+    "Single-node persistence profiles; no host power loss, HA failover or Azure SQL run.",
+    "COE has additional TaskLog/execution ownership work and a different Redis envelope; it is a lifecycle reference, not an equivalent transport profile.",
+    "SQL client counters omit driver setup/ping work. Physical log writes and container CPU include the concurrent business probe and background work.",
+    "Three-relay performance comparison is one short trial of threads in the measurement process. The separate fault workload measures three relay OS processes."
+  ]
+}

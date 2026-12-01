@@ -1,0 +1,2557 @@
+{
+  "scope": "Same 256B no-op, 16 worker threads, 4 burst producers, AOF always, single-node; SQL control and outbox add one business row/task. Native alone is weaker semantics. SQL client events exclude driver pings/setup.",
+  "runs": [
+    {
+      "mode": "redis",
+      "jobs": 100,
+      "offered_rate": null,
+      "relay_count": 0,
+      "worker_threads": 16,
+      "payload_bytes": 256,
+      "actor_seconds": 0,
+      "observation_seconds": 0.21655262800049968,
+      "jobs_per_second": 461.78151206629207,
+      "admitted_per_second": 476.8609563189843,
+      "enqueue_to_start_ms": {
+        "p50": 14.643,
+        "p95": 29.749,
+        "p99": 40.934
+      },
+      "end_to_end_ms": {
+        "p50": 14.643,
+        "p95": 29.749,
+        "p99": 40.935
+      },
+      "sql": {
+        "statements": 0,
+        "commits": 0
+      },
+      "sql_log_bytes": 24576,
+      "sql_container_cpu_percent_of_one_core": 6.274445948505927,
+      "cpu_window_seconds": 0.26623864699922706,
+      "business_probe": {
+        "transactions": 4,
+        "latency_ms": {
+          "p50": 11.572,
+          "p95": 15.661,
+          "p99": 15.661
+        },
+        "errors": 0
+      },
+      "lost": 0,
+      "duplicate_executions": 0,
+      "relay_stats": [],
+      "samples": [
+        {
+          "id": "eadf0d0e-f499-4ce3-a44c-b13af0a220be",
+          "enqueue_to_start_ms": 42.14010400028201,
+          "commit_return_to_start_ms": 39.69130400037102,
+          "end_to_end_ms": 42.140227000345476,
+          "submitted_at": 0.0009317280000686878,
+          "finished_at": 0.043071955000414164
+        },
+        {
+          "id": "e2cfee0d-8c0e-423b-a278-25d853ba30ec",
+          "enqueue_to_start_ms": 40.93447800005379,
+          "commit_return_to_start_ms": 40.72896900015621,
+          "end_to_end_ms": 40.93468399969424,
+          "submitted_at": 0.001063225000507373,
+          "finished_at": 0.041997909000201616
+        },
+        {
+          "id": "4ac2530b-3e9b-475c-af49-dfcfefab3793",
+          "enqueue_to_start_ms": 40.505462000510306,
+          "commit_return_to_start_ms": 40.15706700010924,
+          "end_to_end_ms": 40.50553900015075,
+          "submitted_at": 0.0020336910001788056,
+          "finished_at": 0.04253923000032955
+        },
+        {
+          "id": "a87d11e4-6504-4ca9-8b27-72f6f34e59f7",
+          "enqueue_to_start_ms": 40.191369999774906,
+          "commit_return_to_start_ms": 39.963763999367075,
+          "end_to_end_ms": 40.191512999626866,
+          "submitted_at": 0.0028024780003761407,
+          "finished_at": 0.04299399100000301
+        },
+        {
+          "id": "de3e6215-3858-4990-9393-0f0ad677c4de",
+          "enqueue_to_start_ms": 29.72317900002963,
+          "commit_return_to_start_ms": 29.599669000162976,
+          "end_to_end_ms": 29.723310999543173,
+          "submitted_at": 0.012658313000429189,
+          "finished_at": 0.04238162399997236
+        },
+        {
+          "id": "fc374ab3-c78f-4f48-8fcf-221b0533f81e",
+          "enqueue_to_start_ms": 29.585358000076667,
+          "commit_return_to_start_ms": 29.468587999872398,
+          "end_to_end_ms": 29.58552600011899,
+          "submitted_at": 0.01270484300039243,
+          "finished_at": 0.04229036900051142
+        },
+        {
+          "id": "a2e23a4a-f075-4b14-a1aa-bc04225e730e",
+          "enqueue_to_start_ms": 29.74858600009611,
+          "commit_return_to_start_ms": 29.689494000194827,
+          "end_to_end_ms": 29.74871400056145,
+          "submitted_at": 0.013416310000138765,
+          "finished_at": 0.043165024000700214
+        },
+        {
+          "id": "50dee5ca-c4d4-4231-ab7b-913a55405615",
+          "enqueue_to_start_ms": 29.523197999878903,
+          "commit_return_to_start_ms": 29.233088999717438,
+          "end_to_end_ms": 29.52332800032309,
+          "submitted_at": 0.013311935000274389,
+          "finished_at": 0.04283526300059748
+        },
+        {
+          "id": "ac2c9b27-5685-4895-a49d-f95c3b4c413a",
+          "enqueue_to_start_ms": 26.350416999775916,
+          "commit_return_to_start_ms": 26.275113000338024,
+          "end_to_end_ms": 26.350529999945138,
+          "submitted_at": 0.017498415000773093,
+          "finished_at": 0.04384894500071823
+        },
+        {
+          "id": "3b104095-8d86-43ea-92f8-8e412722ddcf",
+          "enqueue_to_start_ms": 26.18962700034899,
+          "commit_return_to_start_ms": 26.086873000167543,
+          "end_to_end_ms": 26.189767000687425,
+          "submitted_at": 0.01791885500006174,
+          "finished_at": 0.044108622000749165
+        },
+        {
+          "id": "6802b76e-5ba8-4a0b-afba-93c6eff52a1c",
+          "enqueue_to_start_ms": 22.031163999599812,
+          "commit_return_to_start_ms": 22.006367999892973,
+          "end_to_end_ms": 22.03129600002285,
+          "submitted_at": 0.021457335000377498,
+          "finished_at": 0.043488631000400346
+        },
+        {
+          "id": "9a4aa443-9996-44fd-b961-53a6f2f008ad",
+          "enqueue_to_start_ms": 20.333645000391698,
+          "commit_return_to_start_ms": 20.31056899977557,
+          "end_to_end_ms": 20.333909000328276,
+          "submitted_at": 0.021788846000163176,
+          "finished_at": 0.04212275500049145
+        },
+        {
+          "id": "4b6f6896-50df-4e95-b4a8-65106003d3da",
+          "enqueue_to_start_ms": 18.110596999576956,
+          "commit_return_to_start_ms": 18.088752999574353,
+          "end_to_end_ms": 18.110717000126897,
+          "submitted_at": 0.025220266000360425,
+          "finished_at": 0.04333098300048732
+        },
+        {
+          "id": "09926435-f432-4302-ab11-6ab0ebb00b6f",
+          "enqueue_to_start_ms": 19.106046999695536,
+          "commit_return_to_start_ms": 19.092288999672746,
+          "end_to_end_ms": 19.106167999780155,
+          "submitted_at": 0.02548979200037138,
+          "finished_at": 0.044595960000151535
+        },
+        {
+          "id": "b2f37706-56e9-43b2-b2ad-ee3f79f8d07a",
+          "enqueue_to_start_ms": 17.219514999851526,
+          "commit_return_to_start_ms": 17.19627100010257,
+          "end_to_end_ms": 17.219625999132404,
+          "submitted_at": 0.02788096700078313,
+          "finished_at": 0.045100592999915534
+        },
+        {
+          "id": "86127f96-dac6-480a-9bcd-62d22e728132",
+          "enqueue_to_start_ms": 13.75084000028437,
+          "commit_return_to_start_ms": 13.683561000107147,
+          "end_to_end_ms": 13.75103800000943,
+          "submitted_at": 0.02814596000007441,
+          "finished_at": 0.04189699800008384
+        },
+        {
+          "id": "e900b1d1-af37-45b7-b6e8-1e5ee2e8137b",
+          "enqueue_to_start_ms": 18.658201999642188,
+          "commit_return_to_start_ms": 18.633513000168023,
+          "end_to_end_ms": 18.65831699979026,
+          "submitted_at": 0.03175609100071597,
+          "finished_at": 0.05041440800050623
+        },
+        {
+          "id": "0186c78e-5d0f-4a6a-85f2-59cddaae2212",
+          "enqueue_to_start_ms": 17.97029899989866,
+          "commit_return_to_start_ms": 17.913067000336014,
+          "end_to_end_ms": 17.97052099936991,
+          "submitted_at": 0.03206192500056204,
+          "finished_at": 0.05003244599993195
+        },
+        {
+          "id": "a524948d-11ef-4124-a07c-a84763f9c9af",
+          "enqueue_to_start_ms": 14.188942000146199,
+          "commit_return_to_start_ms": 14.154939000036393,
+          "end_to_end_ms": 14.189084999998158,
+          "submitted_at": 0.036033772000337194,
+          "finished_at": 0.05022285700033535
+        },
+        {
+          "id": "8f7bad33-aa6b-4b54-b21a-ba73981afeab",
+          "enqueue_to_start_ms": 14.967950999562163,
+          "commit_return_to_start_ms": 14.859400999739591,
+          "end_to_end_ms": 14.968110999689088,
+          "submitted_at": 0.03654114800065145,
+          "finished_at": 0.051509259000340535
+        },
+        {
+          "id": "dc77e797-2aa0-4a1b-8d4a-8551e11dd079",
+          "enqueue_to_start_ms": 10.67861199953768,
+          "commit_return_to_start_ms": 10.502853999241779,
+          "end_to_end_ms": 10.678792999897269,
+          "submitted_at": 0.04068550700048945,
+          "finished_at": 0.05136430000038672
+        },
+        {
+          "id": "9a75f7bc-3d5d-44c0-bdba-e1f244436d0c",
+          "enqueue_to_start_ms": 9.277935000682191,
+          "commit_return_to_start_ms": 9.08087500010879,
+          "end_to_end_ms": 9.278134000851423,
+          "submitted_at": 0.04060901899993041,
+          "finished_at": 0.049887153000781836
+        },
+        {
+          "id": "b6d49e24-c99c-42fc-b270-94914b3cf8e0",
+          "enqueue_to_start_ms": 32.10731699982716,
+          "commit_return_to_start_ms": 31.55500299999403,
+          "end_to_end_ms": 32.107424999594514,
+          "submitted_at": 0.04530456800057436,
+          "finished_at": 0.07741199300016888
+        },
+        {
+          "id": "d42af9e6-4bc1-4505-a73a-3a43989537c4",
+          "enqueue_to_start_ms": 11.10443600009603,
+          "commit_return_to_start_ms": 10.939835000499443,
+          "end_to_end_ms": 11.104649000117206,
+          "submitted_at": 0.04672992300038459,
+          "finished_at": 0.057834572000501794
+        },
+        {
+          "id": "7fddd89c-16a1-435f-9a51-b48157260c84",
+          "enqueue_to_start_ms": 20.6716079992475,
+          "commit_return_to_start_ms": 20.627818999855663,
+          "end_to_end_ms": 20.671734999268665,
+          "submitted_at": 0.05088609600079508,
+          "finished_at": 0.07155783100006374
+        },
+        {
+          "id": "df173545-1e50-4ea0-b464-3f346e0c2933",
+          "enqueue_to_start_ms": 20.1684829999067,
+          "commit_return_to_start_ms": 19.83817300060764,
+          "end_to_end_ms": 20.16862499931449,
+          "submitted_at": 0.05128939700080082,
+          "finished_at": 0.0714580220001153
+        },
+        {
+          "id": "a8783d7a-6c66-4984-a2a2-da07b3d7d49d",
+          "enqueue_to_start_ms": 18.551334000221686,
+          "commit_return_to_start_ms": 17.8081869999005,
+          "end_to_end_ms": 18.551506000221707,
+          "submitted_at": 0.05282013200030633,
+          "finished_at": 0.07137163800052804
+        },
+        {
+          "id": "3f8e0135-2746-4a7d-97c6-803551eb6e82",
+          "enqueue_to_start_ms": 18.52666600007069,
+          "commit_return_to_start_ms": 18.354443999669456,
+          "end_to_end_ms": 18.526831000599486,
+          "submitted_at": 0.05849621600009414,
+          "finished_at": 0.07702304700069362
+        },
+        {
+          "id": "afc023d3-7523-46d6-b483-56fb9d2c810b",
+          "enqueue_to_start_ms": 18.65636899947276,
+          "commit_return_to_start_ms": 18.176470999605954,
+          "end_to_end_ms": 18.656499999451626,
+          "submitted_at": 0.05854321400056506,
+          "finished_at": 0.07719971400001668
+        },
+        {
+          "id": "c7c64d60-da4c-4ee7-9582-40ed74a56487",
+          "enqueue_to_start_ms": 10.098228999595449,
+          "commit_return_to_start_ms": 9.9516649997895,
+          "end_to_end_ms": 10.098370000378054,
+          "submitted_at": 0.06628844100032438,
+          "finished_at": 0.07638681100070244
+        },
+        {
+          "id": "c4e02257-e81c-4694-b3a1-c687b183e1dc",
+          "enqueue_to_start_ms": 5.950401000518468,
+          "commit_return_to_start_ms": 5.41815199994744,
+          "end_to_end_ms": 5.9506550005608005,
+          "submitted_at": 0.07033983400015131,
+          "finished_at": 0.07629048900071211
+        },
+        {
+          "id": "a6b439b2-2a6f-4df9-9ed2-b700160928f9",
+          "enqueue_to_start_ms": 14.827173999947263,
+          "commit_return_to_start_ms": 13.817981000102009,
+          "end_to_end_ms": 14.827304999926127,
+          "submitted_at": 0.07097847600016394,
+          "finished_at": 0.08580578100009006
+        },
+        {
+          "id": "c9e20c2b-1681-4365-887c-abcaa3d57ffd",
+          "enqueue_to_start_ms": 12.80445599968516,
+          "commit_return_to_start_ms": 12.79590800004371,
+          "end_to_end_ms": 12.804693999896699,
+          "submitted_at": 0.0728631050005788,
+          "finished_at": 0.0856677990004755
+        },
+        {
+          "id": "3993427c-dc09-4afe-8e58-2d4105af88e2",
+          "enqueue_to_start_ms": 16.79250199958915,
+          "commit_return_to_start_ms": 16.767774999607354,
+          "end_to_end_ms": 16.79267700001219,
+          "submitted_at": 0.07529753300059383,
+          "finished_at": 0.09209021000060602
+        },
+        {
+          "id": "df05a5ad-45ad-4347-b4b1-22d169ccc16f",
+          "enqueue_to_start_ms": 15.664173000004666,
+          "commit_return_to_start_ms": 14.340587000333471,
+          "end_to_end_ms": 15.664384000046994,
+          "submitted_at": 0.07666518800033373,
+          "finished_at": 0.09232957200038072
+        },
+        {
+          "id": "131bb0dd-736d-407e-94fd-75a06d1e41ea",
+          "enqueue_to_start_ms": 13.931751000200165,
+          "commit_return_to_start_ms": 13.649466000060784,
+          "end_to_end_ms": 13.931949999459903,
+          "submitted_at": 0.07806608700047946,
+          "finished_at": 0.09199803699993936
+        },
+        {
+          "id": "f4185f02-86d1-4156-8e3a-162d152099d5",
+          "enqueue_to_start_ms": 13.457084000037867,
+          "commit_return_to_start_ms": 13.428801000372914,
+          "end_to_end_ms": 13.45735999984754,
+          "submitted_at": 0.07960761200047273,
+          "finished_at": 0.09306497200032027
+        },
+        {
+          "id": "8369b085-8ab6-48d8-bde7-24a0b5c45581",
+          "enqueue_to_start_ms": 7.077446999574022,
+          "commit_return_to_start_ms": 6.828353999480896,
+          "end_to_end_ms": 7.077720999404846,
+          "submitted_at": 0.08481875200050126,
+          "finished_at": 0.09189647299990611
+        },
+        {
+          "id": "2f0a1640-292f-4c89-94b9-d95b4d9627c7",
+          "enqueue_to_start_ms": 17.030824999892502,
+          "commit_return_to_start_ms": 16.73216400013189,
+          "end_to_end_ms": 17.030965999765613,
+          "submitted_at": 0.08601155500036839,
+          "finished_at": 0.103042521000134
+        },
+        {
+          "id": "4967e7d9-6474-4431-bb41-3057c55243ab",
+          "enqueue_to_start_ms": 16.838214000017615,
+          "commit_return_to_start_ms": 16.647585000100662,
+          "end_to_end_ms": 16.83836199936195,
+          "submitted_at": 0.08645683500071755,
+          "finished_at": 0.1032951970000795
+        },
+        {
+          "id": "8397f80b-5b9e-4a8b-8eab-8b836f3ec5f1",
+          "enqueue_to_start_ms": 14.462613999967289,
+          "commit_return_to_start_ms": 14.45357100055844,
+          "end_to_end_ms": 14.462881999861565,
+          "submitted_at": 0.08849241300049471,
+          "finished_at": 0.10295529500035627
+        },
+        {
+          "id": "b95c959c-a837-4864-a79f-29f0f234f6de",
+          "enqueue_to_start_ms": 18.3612680002625,
+          "commit_return_to_start_ms": 18.17750500049442,
+          "end_to_end_ms": 18.36149800055864,
+          "submitted_at": 0.0925086420002117,
+          "finished_at": 0.11087014000077033
+        },
+        {
+          "id": "5886b035-c7ac-45bf-ae59-4b352a17bf20",
+          "enqueue_to_start_ms": 18.131633999473706,
+          "commit_return_to_start_ms": 17.95078699979058,
+          "end_to_end_ms": 18.131831999198766,
+          "submitted_at": 0.09257258000070578,
+          "finished_at": 0.11070441199990455
+        },
+        {
+          "id": "b307cceb-48c0-4864-8865-f5309c3cfc09",
+          "enqueue_to_start_ms": 17.88779400067142,
+          "commit_return_to_start_ms": 17.427793000024394,
+          "end_to_end_ms": 17.88793200012151,
+          "submitted_at": 0.09331694899992726,
+          "finished_at": 0.11120488100004877
+        },
+        {
+          "id": "3aafba89-965c-4fc2-83f1-8499c1020ca4",
+          "enqueue_to_start_ms": 15.076401000442274,
+          "commit_return_to_start_ms": 15.060355000059644,
+          "end_to_end_ms": 15.076661999955832,
+          "submitted_at": 0.09530353100035427,
+          "finished_at": 0.1103801930003101
+        },
+        {
+          "id": "13d64171-8e6b-4f14-af54-c19efd4403ef",
+          "enqueue_to_start_ms": 14.65003799967235,
+          "commit_return_to_start_ms": 14.005096999426314,
+          "end_to_end_ms": 14.65020999967237,
+          "submitted_at": 0.10247162500036211,
+          "finished_at": 0.11712183500003448
+        },
+        {
+          "id": "8a888179-fc1c-4cf5-91c3-642bbd3edbc1",
+          "enqueue_to_start_ms": 14.391905000593397,
+          "commit_return_to_start_ms": 14.05400300063775,
+          "end_to_end_ms": 14.392013000360748,
+          "submitted_at": 0.10281935100010742,
+          "finished_at": 0.11721136400046817
+        },
+        {
+          "id": "edb72f50-2f7e-4ae5-89ac-a20c067e699a",
+          "enqueue_to_start_ms": 13.54273299966735,
+          "commit_return_to_start_ms": 13.339713999812375,
+          "end_to_end_ms": 13.54288299990003,
+          "submitted_at": 0.10373812700072449,
+          "finished_at": 0.11728101000062452
+        },
+        {
+          "id": "14dff13b-2601-4211-aeb5-2f02b92c8cf4",
+          "enqueue_to_start_ms": 11.392843000066932,
+          "commit_return_to_start_ms": 11.369902000296861,
+          "end_to_end_ms": 11.393091000172717,
+          "submitted_at": 0.10559716100033256,
+          "finished_at": 0.11699025200050528
+        },
+        {
+          "id": "7f7801b7-5116-4316-aa6b-2bda09c748d1",
+          "enqueue_to_start_ms": 16.69454599959863,
+          "commit_return_to_start_ms": 16.01840599960269,
+          "end_to_end_ms": 16.694705999725556,
+          "submitted_at": 0.10955817100057175,
+          "finished_at": 0.1262528770002973
+        },
+        {
+          "id": "1f766250-bb65-43ee-a633-236f1d519c89",
+          "enqueue_to_start_ms": 15.757447000396496,
+          "commit_return_to_start_ms": 15.512802000557713,
+          "end_to_end_ms": 15.757588999804284,
+          "submitted_at": 0.11081937400012976,
+          "finished_at": 0.12657696299993404
+        },
+        {
+          "id": "cd4bcb24-d48b-4900-a5c8-63fa562cef0b",
+          "enqueue_to_start_ms": 15.04100100009964,
+          "commit_return_to_start_ms": 14.77284399970813,
+          "end_to_end_ms": 15.041143000416923,
+          "submitted_at": 0.11138283000036608,
+          "finished_at": 0.126423973000783
+        },
+        {
+          "id": "e4a4e082-38ae-4fed-9972-d633fa8475d5",
+          "enqueue_to_start_ms": 13.72107900078845,
+          "commit_return_to_start_ms": 13.710735000131535,
+          "end_to_end_ms": 13.721344000259705,
+          "submitted_at": 0.11234448499999417,
+          "finished_at": 0.12606582900025387
+        },
+        {
+          "id": "000318bd-e5d3-4a67-9645-bbfab6060014",
+          "enqueue_to_start_ms": 16.408958999818424,
+          "commit_return_to_start_ms": 15.153911999732372,
+          "end_to_end_ms": 16.409079999903042,
+          "submitted_at": 0.11661007100065035,
+          "finished_at": 0.1330191510005534
+        },
+        {
+          "id": "63fab4f5-9283-4871-acab-446d93f69394",
+          "enqueue_to_start_ms": 15.360876000158896,
+          "commit_return_to_start_ms": 15.158831000007922,
+          "end_to_end_ms": 15.360979000433872,
+          "submitted_at": 0.11801335400014068,
+          "finished_at": 0.13337433300057455
+        },
+        {
+          "id": "781d7b3c-4331-4fb2-ada5-904f11e54b80",
+          "enqueue_to_start_ms": 14.495483000246168,
+          "commit_return_to_start_ms": 14.363479999701667,
+          "end_to_end_ms": 14.495613000690355,
+          "submitted_at": 0.11860243899991474,
+          "finished_at": 0.1330980520006051
+        },
+        {
+          "id": "e54ec5ad-89d0-4df4-ae59-0cb75347daf5",
+          "enqueue_to_start_ms": 13.223351999840816,
+          "commit_return_to_start_ms": 13.213692999670457,
+          "end_to_end_ms": 13.223480999840831,
+          "submitted_at": 0.12032095100039442,
+          "finished_at": 0.13354443200023525
+        },
+        {
+          "id": "791fa648-8588-4463-858d-351b4212016f",
+          "enqueue_to_start_ms": 8.262295999884373,
+          "commit_return_to_start_ms": 8.225675000176125,
+          "end_to_end_ms": 8.262557999842102,
+          "submitted_at": 0.12457930800064787,
+          "finished_at": 0.13284186600048997
+        },
+        {
+          "id": "79b9431a-8a63-4bae-967b-8164abb1e8ae",
+          "enqueue_to_start_ms": 7.905430999926466,
+          "commit_return_to_start_ms": 7.773661999635806,
+          "end_to_end_ms": 7.905586000561016,
+          "submitted_at": 0.12503168100010953,
+          "finished_at": 0.13293726700067054
+        },
+        {
+          "id": "81bf4223-428f-4362-a759-529edf679782",
+          "enqueue_to_start_ms": 8.345170999746188,
+          "commit_return_to_start_ms": 8.228892000261112,
+          "end_to_end_ms": 8.34530599968275,
+          "submitted_at": 0.125102677000541,
+          "finished_at": 0.13344798300022376
+        },
+        {
+          "id": "c181fe85-8130-4452-8363-9dff8f2894a3",
+          "enqueue_to_start_ms": 12.686148000284447,
+          "commit_return_to_start_ms": 12.661196999943058,
+          "end_to_end_ms": 12.68638999954419,
+          "submitted_at": 0.12838247000036063,
+          "finished_at": 0.14106885999990482
+        },
+        {
+          "id": "e2821d31-5925-4cda-9c4b-6f342007ac9c",
+          "enqueue_to_start_ms": 16.197312999793212,
+          "commit_return_to_start_ms": 15.91294499939977,
+          "end_to_end_ms": 16.1974940001528,
+          "submitted_at": 0.1336700390002079,
+          "finished_at": 0.1498675330003607
+        },
+        {
+          "id": "a8c4aa50-f992-41a5-a259-2698d297a970",
+          "enqueue_to_start_ms": 16.154959999767016,
+          "commit_return_to_start_ms": 15.859868999541504,
+          "end_to_end_ms": 16.1551529999997,
+          "submitted_at": 0.13390939200053253,
+          "finished_at": 0.15006454500053223
+        },
+        {
+          "id": "a08df184-528a-4019-8009-c41775546225",
+          "enqueue_to_start_ms": 14.70247199995356,
+          "commit_return_to_start_ms": 14.443275000303402,
+          "end_to_end_ms": 14.702645999932429,
+          "submitted_at": 0.13469913200060546,
+          "finished_at": 0.1494017780005379
+        },
+        {
+          "id": "3f8e8d1d-8ce5-4dd9-acfe-dfe4bc765b2b",
+          "enqueue_to_start_ms": 14.190207999490667,
+          "commit_return_to_start_ms": 14.178163999531535,
+          "end_to_end_ms": 14.190442999279185,
+          "submitted_at": 0.13607049200072652,
+          "finished_at": 0.1502609350000057
+        },
+        {
+          "id": "8a458e23-4dbd-48cf-822c-263602687b51",
+          "enqueue_to_start_ms": 9.278292999624682,
+          "commit_return_to_start_ms": 9.126303999437368,
+          "end_to_end_ms": 9.321612999883655,
+          "submitted_at": 0.13984586400056287,
+          "finished_at": 0.14916747700044652
+        },
+        {
+          "id": "a9eb6f74-f560-4963-b943-4cafde7f2075",
+          "enqueue_to_start_ms": 16.283475000818726,
+          "commit_return_to_start_ms": 16.131043000314094,
+          "end_to_end_ms": 16.283648000353423,
+          "submitted_at": 0.14123590899998817,
+          "finished_at": 0.1575195570003416
+        },
+        {
+          "id": "036ef7e5-9e78-48c3-afeb-019c9fff3b42",
+          "enqueue_to_start_ms": 16.324594000252546,
+          "commit_return_to_start_ms": 16.237660000115284,
+          "end_to_end_ms": 16.32472199980839,
+          "submitted_at": 0.14144994300022518,
+          "finished_at": 0.15777466500003356
+        },
+        {
+          "id": "eaca2d73-4c33-43b9-87a9-1e4e3292b31a",
+          "enqueue_to_start_ms": 14.096211999458319,
+          "commit_return_to_start_ms": 14.08086299943534,
+          "end_to_end_ms": 14.09633399998711,
+          "submitted_at": 0.14395914300075674,
+          "finished_at": 0.15805547700074385
+        },
+        {
+          "id": "eaef4cba-7eb1-4a33-89eb-4350ed7951f6",
+          "enqueue_to_start_ms": 18.030113000349957,
+          "commit_return_to_start_ms": 16.79045900073106,
+          "end_to_end_ms": 18.03024299988465,
+          "submitted_at": 0.14810675100034132,
+          "finished_at": 0.16613699400022597
+        },
+        {
+          "id": "136aa600-cab8-4374-a4e6-432bf6c0adcb",
+          "enqueue_to_start_ms": 9.148405999440001,
+          "commit_return_to_start_ms": 8.868103999702726,
+          "end_to_end_ms": 9.148610000011104,
+          "submitted_at": 0.14828840400059562,
+          "finished_at": 0.15743701400060672
+        },
+        {
+          "id": "6ebb0bfc-ac8f-4d4e-8ac7-6a7d7a8eaa30",
+          "enqueue_to_start_ms": 16.71225600057369,
+          "commit_return_to_start_ms": 16.269187000034435,
+          "end_to_end_ms": 16.712394000023778,
+          "submitted_at": 0.14925893700001325,
+          "finished_at": 0.16597133100003703
+        },
+        {
+          "id": "9e64e68d-1131-42ac-bb37-985b40bc0f0b",
+          "enqueue_to_start_ms": 14.150712000628118,
+          "commit_return_to_start_ms": 14.090319000388263,
+          "end_to_end_ms": 14.150848000099359,
+          "submitted_at": 0.15190227099992626,
+          "finished_at": 0.16605311900002562
+        },
+        {
+          "id": "e09674dd-e762-4fe6-9bcf-b99db29774dc",
+          "enqueue_to_start_ms": 10.365579999415786,
+          "commit_return_to_start_ms": 9.938559999682184,
+          "end_to_end_ms": 10.365698999521555,
+          "submitted_at": 0.15605984700050612,
+          "finished_at": 0.16642554600002768
+        },
+        {
+          "id": "f5b28d0e-efbe-49df-978a-957523e93308",
+          "enqueue_to_start_ms": 9.278939000068931,
+          "commit_return_to_start_ms": 9.002638999845658,
+          "end_to_end_ms": 9.279158000026655,
+          "submitted_at": 0.15655774600054428,
+          "finished_at": 0.16583690400057094
+        },
+        {
+          "id": "cbc592a2-c819-43da-b794-75a18d811002",
+          "enqueue_to_start_ms": 9.096064999539522,
+          "commit_return_to_start_ms": 8.603340999798093,
+          "end_to_end_ms": 9.096206999856804,
+          "submitted_at": 0.1571157940006742,
+          "finished_at": 0.16621200100053102
+        },
+        {
+          "id": "fdd7929f-456c-4ca6-9fe5-bd3655e40da5",
+          "enqueue_to_start_ms": 11.978870999882929,
+          "commit_return_to_start_ms": 11.965820999648713,
+          "end_to_end_ms": 11.97912199950224,
+          "submitted_at": 0.16182315400055813,
+          "finished_at": 0.17380227600006037
+        },
+        {
+          "id": "ce25049b-75ee-43c3-90d8-48a4925839d2",
+          "enqueue_to_start_ms": 12.156937000327162,
+          "commit_return_to_start_ms": 11.528003999956127,
+          "end_to_end_ms": 12.157066999861854,
+          "submitted_at": 0.1669519750003019,
+          "finished_at": 0.17910904200016375
+        },
+        {
+          "id": "871ac233-4c82-4334-b050-28efd09eeb72",
+          "enqueue_to_start_ms": 12.415701000463741,
+          "commit_return_to_start_ms": 12.179115999970236,
+          "end_to_end_ms": 12.415803000294545,
+          "submitted_at": 0.16699090800011618,
+          "finished_at": 0.17940671100041072
+        },
+        {
+          "id": "4bab3751-94a7-4385-8af5-e89fe4921814",
+          "enqueue_to_start_ms": 11.94463000047108,
+          "commit_return_to_start_ms": 11.62063100036903,
+          "end_to_end_ms": 11.944837000555708,
+          "submitted_at": 0.1670791320002536,
+          "finished_at": 0.1790239690008093
+        },
+        {
+          "id": "956d7fc2-4456-4cca-ab1b-e88290b53395",
+          "enqueue_to_start_ms": 9.661048999987543,
+          "commit_return_to_start_ms": 9.649329000239959,
+          "end_to_end_ms": 9.661248999691452,
+          "submitted_at": 0.16921371900025406,
+          "finished_at": 0.1788749679999455
+        },
+        {
+          "id": "ebc6b600-b728-4123-b689-185e7cdab702",
+          "enqueue_to_start_ms": 13.322327000423684,
+          "commit_return_to_start_ms": 13.177323000491015,
+          "end_to_end_ms": 13.322444000550604,
+          "submitted_at": 0.17446730800020305,
+          "finished_at": 0.18778975200075365
+        },
+        {
+          "id": "de3d7994-5270-4af3-a89b-ee5df81e994b",
+          "enqueue_to_start_ms": 13.180087999899115,
+          "commit_return_to_start_ms": 12.710942000012437,
+          "end_to_end_ms": 13.180230000216397,
+          "submitted_at": 0.17429098000047816,
+          "finished_at": 0.18747121000069455
+        },
+        {
+          "id": "2118fd4a-3e27-4c0e-9587-aa766d2b61e6",
+          "enqueue_to_start_ms": 13.594014000773313,
+          "commit_return_to_start_ms": 13.139087000126892,
+          "end_to_end_ms": 13.594195000223408,
+          "submitted_at": 0.17371619799996552,
+          "finished_at": 0.18731039300018892
+        },
+        {
+          "id": "a9b4c9cc-be14-44a0-8533-be043d95984a",
+          "enqueue_to_start_ms": 11.34447500044189,
+          "commit_return_to_start_ms": 11.32331700046052,
+          "end_to_end_ms": 11.344598000505357,
+          "submitted_at": 0.1757384570000795,
+          "finished_at": 0.18708305500058486
+        },
+        {
+          "id": "62425731-41d4-47fb-a490-89b7d31d1e0c",
+          "enqueue_to_start_ms": 15.101283999683801,
+          "commit_return_to_start_ms": 15.089167000041925,
+          "end_to_end_ms": 15.101431000402954,
+          "submitted_at": 0.178267297000275,
+          "finished_at": 0.19336872800067795
+        },
+        {
+          "id": "65793367-d602-4856-9691-daf1ce24a26c",
+          "enqueue_to_start_ms": 13.789812000140955,
+          "commit_return_to_start_ms": 13.665391000358795,
+          "end_to_end_ms": 13.789949999591045,
+          "submitted_at": 0.1796838710006341,
+          "finished_at": 0.19347382100022514
+        },
+        {
+          "id": "505bd4b1-717b-48b2-97be-b85bbf562e8b",
+          "enqueue_to_start_ms": 13.752406999628874,
+          "commit_return_to_start_ms": 13.509951999367331,
+          "end_to_end_ms": 13.75254100003076,
+          "submitted_at": 0.17953864700029953,
+          "finished_at": 0.1932911880003303
+        },
+        {
+          "id": "2383c557-1b71-41f7-8880-3ba331462f73",
+          "enqueue_to_start_ms": 11.632638999799383,
+          "commit_return_to_start_ms": 11.614058999839472,
+          "end_to_end_ms": 11.632751000433927,
+          "submitted_at": 0.18199922300027538,
+          "finished_at": 0.1936319740007093
+        },
+        {
+          "id": "e8c88a41-768b-410d-b65d-c49d77099613",
+          "enqueue_to_start_ms": 7.382474999758415,
+          "commit_return_to_start_ms": 7.373996999376686,
+          "end_to_end_ms": 7.382718000371824,
+          "submitted_at": 0.18582579200028704,
+          "finished_at": 0.19320851000065886
+        },
+        {
+          "id": "f0678965-77e5-40e4-a2e0-6e693d3a14c8",
+          "enqueue_to_start_ms": 15.402534999338968,
+          "commit_return_to_start_ms": 15.241293999679328,
+          "end_to_end_ms": 15.402696999444743,
+          "submitted_at": 0.18637659400064877,
+          "finished_at": 0.2017792910000935
+        },
+        {
+          "id": "33e1027f-63c9-49fc-bdc2-9bd2ad60ec05",
+          "enqueue_to_start_ms": 14.521185000376136,
+          "commit_return_to_start_ms": 14.383089000148175,
+          "end_to_end_ms": 14.521335000608815,
+          "submitted_at": 0.18659551800010377,
+          "finished_at": 0.20111685300071258
+        },
+        {
+          "id": "f977036e-d142-412a-975f-abe17ca11402",
+          "enqueue_to_start_ms": 11.186741000528855,
+          "commit_return_to_start_ms": 11.173982999935106,
+          "end_to_end_ms": 11.186999000528886,
+          "submitted_at": 0.1898456740000256,
+          "finished_at": 0.2010326730005545
+        },
+        {
+          "id": "52054f9f-4138-4828-ba9d-a90e47c6299a",
+          "enqueue_to_start_ms": 16.02532800006884,
+          "commit_return_to_start_ms": 15.150135999647318,
+          "end_to_end_ms": 16.0254709999208,
+          "submitted_at": 0.19266967800012935,
+          "finished_at": 0.20869514900005015
+        },
+        {
+          "id": "237b6bfe-d57b-4c76-85ac-db690d0b30d0",
+          "enqueue_to_start_ms": 14.643165999586927,
+          "commit_return_to_start_ms": 14.412069999707455,
+          "end_to_end_ms": 14.643288999650395,
+          "submitted_at": 0.19413384700055758,
+          "finished_at": 0.20877713600020797
+        },
+        {
+          "id": "7b6d246c-2adc-4880-b92a-018a6d91ae7e",
+          "enqueue_to_start_ms": 14.530030000059924,
+          "commit_return_to_start_ms": 14.502459000141243,
+          "end_to_end_ms": 14.530207000461814,
+          "submitted_at": 0.19408579300034035,
+          "finished_at": 0.20861600000080216
+        },
+        {
+          "id": "b46fe3a8-af8c-4df9-af8a-2e11109790df",
+          "enqueue_to_start_ms": 12.800785000763426,
+          "commit_return_to_start_ms": 12.791262000064307,
+          "end_to_end_ms": 12.800901999980852,
+          "submitted_at": 0.19615252099993086,
+          "finished_at": 0.2089534229999117
+        },
+        {
+          "id": "c2c279a7-9417-4209-927d-b5c0112d70ec",
+          "enqueue_to_start_ms": 8.547737999833771,
+          "commit_return_to_start_ms": 8.35019399983139,
+          "end_to_end_ms": 8.54785899991839,
+          "submitted_at": 0.19998011000006954,
+          "finished_at": 0.20852796899998793
+        },
+        {
+          "id": "503f3239-50c2-42b0-8686-de6a064392bb",
+          "enqueue_to_start_ms": 15.961324999807402,
+          "commit_return_to_start_ms": 15.309892000004766,
+          "end_to_end_ms": 15.96144999984972,
+          "submitted_at": 0.20059117800064996,
+          "finished_at": 0.21655262800049968
+        },
+        {
+          "id": "14e16b41-d0f3-4c6d-aeaf-27f5c4b38bea",
+          "enqueue_to_start_ms": 14.170477999869036,
+          "commit_return_to_start_ms": 14.128832999631413,
+          "end_to_end_ms": 14.170683999509492,
+          "submitted_at": 0.20228589300040767,
+          "finished_at": 0.21645657699991716
+        }
+      ],
+      "repeat": 0
+    },
+    {
+      "mode": "dual_write",
+      "jobs": 100,
+      "offered_rate": null,
+      "relay_count": 0,
+      "worker_threads": 16,
+      "payload_bytes": 256,
+      "actor_seconds": 0,
+      "observation_seconds": 0.5391178220006623,
+      "jobs_per_second": 185.48821040436158,
+      "admitted_per_second": 186.86692627067163,
+      "enqueue_to_start_ms": {
+        "p50": 27.406,
+        "p95": 45.195,
+        "p99": 64.154
+      },
+      "end_to_end_ms": {
+        "p50": 27.406,
+        "p95": 45.195,
+        "p99": 64.154
+      },
+      "sql": {
+        "statements": 100,
+        "commits": 100
+      },
+      "sql_log_bytes": 389120,
+      "sql_container_cpu_percent_of_one_core": 29.609875832767983,
+      "cpu_window_seconds": 0.5886583279998376,
+      "business_probe": {
+        "transactions": 10,
+        "latency_ms": {
+          "p50": 12.928,
+          "p95": 24.12,
+          "p99": 24.12
+        },
+        "errors": 0
+      },
+      "lost": 0,
+      "duplicate_executions": 0,
+      "relay_stats": [],
+      "samples": [
+        {
+          "id": "43b6bb4c-e24e-4f31-913a-d994e13b0f1a",
+          "enqueue_to_start_ms": 64.50790199960466,
+          "commit_return_to_start_ms": 50.89243299971713,
+          "end_to_end_ms": 64.50799899994308,
+          "submitted_at": 0.0004479100007301895,
+          "finished_at": 0.06495590900067327
+        },
+        {
+          "id": "6e59b034-d255-46f5-b515-3a30ce619cdd",
+          "enqueue_to_start_ms": 64.09114100006263,
+          "commit_return_to_start_ms": 50.61105200002203,
+          "end_to_end_ms": 64.09124300080293,
+          "submitted_at": 0.0006421349999072845,
+          "finished_at": 0.06473337800071022
+        },
+        {
+          "id": "d1f8e790-0eec-4781-a2d9-d1e35c931952",
+          "enqueue_to_start_ms": 63.567827999577275,
+          "commit_return_to_start_ms": 50.1199499994982,
+          "end_to_end_ms": 63.56794200019067,
+          "submitted_at": 0.00107392800055095,
+          "finished_at": 0.06464187000074162
+        },
+        {
+          "id": "8e627a52-d565-4afd-b7b1-2f4379ce810a",
+          "enqueue_to_start_ms": 64.15365500015469,
+          "commit_return_to_start_ms": 50.69876800007478,
+          "end_to_end_ms": 64.15379000009125,
+          "submitted_at": 0.0009680820003268309,
+          "finished_at": 0.06512187200041808
+        },
+        {
+          "id": "4892a0ff-3700-43b4-97c3-b175d743b2d9",
+          "enqueue_to_start_ms": 46.59977400024218,
+          "commit_return_to_start_ms": 39.1218779996052,
+          "end_to_end_ms": 46.59987800005183,
+          "submitted_at": 0.018438301000060164,
+          "finished_at": 0.065038179000112
+        },
+        {
+          "id": "1ad47c3f-8256-4831-b45a-e2ef9760e8c5",
+          "enqueue_to_start_ms": 43.26389600009861,
+          "commit_return_to_start_ms": 35.74020100040798,
+          "end_to_end_ms": 43.263992999527545,
+          "submitted_at": 0.022508429000481556,
+          "finished_at": 0.0657724220000091
+        },
+        {
+          "id": "1f851905-73e3-4452-a1cf-e6adb154884e",
+          "enqueue_to_start_ms": 44.12069000045449,
+          "commit_return_to_start_ms": 36.641524000515346,
+          "end_to_end_ms": 44.12079200028529,
+          "submitted_at": 0.022681616000227223,
+          "finished_at": 0.06680240800051251
+        },
+        {
+          "id": "d3ad122e-ab95-4440-b71d-53b1ded79b96",
+          "enqueue_to_start_ms": 41.68211899923335,
+          "commit_return_to_start_ms": 34.50197499932983,
+          "end_to_end_ms": 41.682255999148765,
+          "submitted_at": 0.022789457000726543,
+          "finished_at": 0.06447171299987531
+        },
+        {
+          "id": "9ada3dce-5b80-4d2c-a08c-a6f641a3825e",
+          "enqueue_to_start_ms": 34.45830999953614,
+          "commit_return_to_start_ms": 20.508873999460775,
+          "end_to_end_ms": 34.45851600008609,
+          "submitted_at": 0.02988403100061987,
+          "finished_at": 0.06434254700070596
+        },
+        {
+          "id": "a0f8b692-90c2-4ca3-a060-055dd3a0ff2c",
+          "enqueue_to_start_ms": 30.126841999845055,
+          "commit_return_to_start_ms": 21.48642199972528,
+          "end_to_end_ms": 30.126939000183484,
+          "submitted_at": 0.035133106000103,
+          "finished_at": 0.06526004500028648
+        },
+        {
+          "id": "18e15723-3a5b-4ceb-8294-115dd3ded8ea",
+          "enqueue_to_start_ms": 31.94381999946927,
+          "commit_return_to_start_ms": 22.657278999759,
+          "end_to_end_ms": 31.943950999448134,
+          "submitted_at": 0.03505164500074898,
+          "finished_at": 0.06699559600019711
+        },
+        {
+          "id": "29498fde-d656-47bb-bd08-ef94fa4fd835",
+          "enqueue_to_start_ms": 27.464107000014337,
+          "commit_return_to_start_ms": 16.82534300016414,
+          "end_to_end_ms": 27.464218999739387,
+          "submitted_at": 0.04365358500035654,
+          "finished_at": 0.07111780400009593
+        },
+        {
+          "id": "0f3cc9f1-0351-476e-9c37-17ae8f8bc9d6",
+          "enqueue_to_start_ms": 45.195004999186494,
+          "commit_return_to_start_ms": 35.14227599953301,
+          "end_to_end_ms": 45.19533799975761,
+          "submitted_at": 0.05480082700069033,
+          "finished_at": 0.09999616500044795
+        },
+        {
+          "id": "3608d1f6-c29b-476e-b33f-46048e02d50e",
+          "enqueue_to_start_ms": 44.85557099997095,
+          "commit_return_to_start_ms": 33.72875999957614,
+          "end_to_end_ms": 44.855709000330535,
+          "submitted_at": 0.05533277399990766,
+          "finished_at": 0.1001884830002382
+        },
+        {
+          "id": "c113d595-c61e-4ab5-87f2-49a25103faa7",
+          "enqueue_to_start_ms": 45.18959500001074,
+          "commit_return_to_start_ms": 35.548999000639014,
+          "end_to_end_ms": 45.18971499965119,
+          "submitted_at": 0.05527298300057737,
+          "finished_at": 0.10046269800022856
+        },
+        {
+          "id": "7ec0ecda-db4f-45e2-8492-46486678c76c",
+          "enqueue_to_start_ms": 32.40218599967193,
+          "commit_return_to_start_ms": 22.07449999968958,
+          "end_to_end_ms": 32.40236500005267,
+          "submitted_at": 0.06770140700064076,
+          "finished_at": 0.10010377200069343
+        },
+        {
+          "id": "843f26c8-b3fb-4418-b881-8cbfbab36dba",
+          "enqueue_to_start_ms": 25.80624800066289,
+          "commit_return_to_start_ms": 15.411752000545675,
+          "end_to_end_ms": 25.806496000768675,
+          "submitted_at": 0.08516238199990767,
+          "finished_at": 0.11096887800067634
+        },
+        {
+          "id": "c64afacf-2233-4825-8ced-d9e1f63fe552",
+          "enqueue_to_start_ms": 26.42726300018694,
+          "commit_return_to_start_ms": 12.835581999752321,
+          "end_to_end_ms": 26.42746299989085,
+          "submitted_at": 0.09560833100022137,
+          "finished_at": 0.12203579400011222
+        },
+        {
+          "id": "88e0bf84-b084-4de2-9f85-158816608a63",
+          "enqueue_to_start_ms": 26.01890500045556,
+          "commit_return_to_start_ms": 13.510356000551837,
+          "end_to_end_ms": 26.019063000603637,
+          "submitted_at": 0.09613199900013569,
+          "finished_at": 0.12215106200073933
+        },
+        {
+          "id": "05d1a407-7ed5-4794-ac88-d1cdd1772e64",
+          "enqueue_to_start_ms": 26.047681000818557,
+          "commit_return_to_start_ms": 14.150377000078151,
+          "end_to_end_ms": 26.047794000078284,
+          "submitted_at": 0.09627499799989891,
+          "finished_at": 0.1223227919999772
+        },
+        {
+          "id": "99f14ab5-c413-4b39-a745-42950d4fafdd",
+          "enqueue_to_start_ms": 24.286519000270346,
+          "commit_return_to_start_ms": 13.537208000343526,
+          "end_to_end_ms": 24.286750000101165,
+          "submitted_at": 0.10798703100044804,
+          "finished_at": 0.1322737810005492
+        },
+        {
+          "id": "44b4e307-6c6b-4c5c-8fd5-6fc715054cb6",
+          "enqueue_to_start_ms": 22.28332600043359,
+          "commit_return_to_start_ms": 11.001935999956913,
+          "end_to_end_ms": 22.28340700003173,
+          "submitted_at": 0.11831317199994373,
+          "finished_at": 0.14059657899997546
+        },
+        {
+          "id": "4b9161ed-1412-488a-a5ba-b0a830c2d7ec",
+          "enqueue_to_start_ms": 22.013781999703497,
+          "commit_return_to_start_ms": 9.981001999221917,
+          "end_to_end_ms": 22.013917000549554,
+          "submitted_at": 0.11821867300022859,
+          "finished_at": 0.14023259000077815
+        },
+        {
+          "id": "a33c0624-845f-4b48-9a6f-d05edc4db07e",
+          "enqueue_to_start_ms": 21.67585600000166,
+          "commit_return_to_start_ms": 10.12265400004253,
+          "end_to_end_ms": 21.676065000065137,
+          "submitted_at": 0.11845279000044684,
+          "finished_at": 0.14012885500051198
+        },
+        {
+          "id": "9f23477f-3fa7-438d-a0fe-7e81db3812e9",
+          "enqueue_to_start_ms": 34.32956899996498,
+          "commit_return_to_start_ms": 23.055282999848714,
+          "end_to_end_ms": 34.3296820001342,
+          "submitted_at": 0.12945721100004448,
+          "finished_at": 0.16378689300017868
+        },
+        {
+          "id": "05f68e5e-d181-412a-80ff-deaf34b12eaf",
+          "enqueue_to_start_ms": 28.371532000164734,
+          "commit_return_to_start_ms": 18.295805999514414,
+          "end_to_end_ms": 28.371682000397414,
+          "submitted_at": 0.13597002000005887,
+          "finished_at": 0.16434170200045628
+        },
+        {
+          "id": "c5b16b0e-19cb-4696-a78b-cf152bcc01d3",
+          "enqueue_to_start_ms": 26.74498400028824,
+          "commit_return_to_start_ms": 14.884634000736696,
+          "end_to_end_ms": 26.745217999632587,
+          "submitted_at": 0.1361179040004572,
+          "finished_at": 0.1628631220000898
+        },
+        {
+          "id": "25bee26c-331d-433e-a56b-7ba10de77421",
+          "enqueue_to_start_ms": 27.65020500009996,
+          "commit_return_to_start_ms": 18.24227300039638,
+          "end_to_end_ms": 27.65034200001537,
+          "submitted_at": 0.13639977700040617,
+          "finished_at": 0.16405011900042155
+        },
+        {
+          "id": "2a5c30e2-4303-4a1a-b920-2f4e68ff74a7",
+          "enqueue_to_start_ms": 26.371619000201463,
+          "commit_return_to_start_ms": 13.040966000517074,
+          "end_to_end_ms": 26.37179399971501,
+          "submitted_at": 0.14998377400024765,
+          "finished_at": 0.17635556799996266
+        },
+        {
+          "id": "d96c4d86-7c4c-43fb-953a-23b7b5f8172a",
+          "enqueue_to_start_ms": 22.4710700003925,
+          "commit_return_to_start_ms": 12.22190699991188,
+          "end_to_end_ms": 22.471324000434834,
+          "submitted_at": 0.1536814860000959,
+          "finished_at": 0.17615281000053074
+        },
+        {
+          "id": "f85ae96a-4bf1-4b62-9007-ff87deb3b930",
+          "enqueue_to_start_ms": 22.538688000167895,
+          "commit_return_to_start_ms": 13.523231000363012,
+          "end_to_end_ms": 22.538854999766045,
+          "submitted_at": 0.15372442700027023,
+          "finished_at": 0.17626328200003627
+        },
+        {
+          "id": "1e875d7a-4334-42bb-b13c-6b6a2d1a1c95",
+          "enqueue_to_start_ms": 22.6221720004105,
+          "commit_return_to_start_ms": 13.640298000609619,
+          "end_to_end_ms": 22.62231300028361,
+          "submitted_at": 0.15382100500028173,
+          "finished_at": 0.17644331800056534
+        },
+        {
+          "id": "0aa8fa80-19f0-43b3-b9fa-7a014304b6ef",
+          "enqueue_to_start_ms": 25.35657399948832,
+          "commit_return_to_start_ms": 9.70786599918938,
+          "end_to_end_ms": 25.356670999826747,
+          "submitted_at": 0.1681582110004456,
+          "finished_at": 0.19351488200027234
+        },
+        {
+          "id": "f9c667a4-713c-40aa-ae8b-37c09f9dc10e",
+          "enqueue_to_start_ms": 24.611415000435954,
+          "commit_return_to_start_ms": 9.174904999781575,
+          "end_to_end_ms": 24.61160400071094,
+          "submitted_at": 0.1686520709999968,
+          "finished_at": 0.19326367500070774
+        },
+        {
+          "id": "f6fe4b0d-d56b-4dbe-acb2-861d5684f521",
+          "enqueue_to_start_ms": 24.35904699996172,
+          "commit_return_to_start_ms": 10.096607999912521,
+          "end_to_end_ms": 24.359198999263754,
+          "submitted_at": 0.16907521700068173,
+          "finished_at": 0.19343441599994549
+        },
+        {
+          "id": "455381fc-d0fc-4dc8-9a3f-adf92df39c40",
+          "enqueue_to_start_ms": 24.239987999862933,
+          "commit_return_to_start_ms": 10.110111000358302,
+          "end_to_end_ms": 24.240155999905255,
+          "submitted_at": 0.16911576000075002,
+          "finished_at": 0.19335591600065527
+        },
+        {
+          "id": "1735a01d-0f2d-4545-ac47-f5a4b26b68ee",
+          "enqueue_to_start_ms": 25.879270000586985,
+          "commit_return_to_start_ms": 15.509286999986216,
+          "end_to_end_ms": 25.879460000396648,
+          "submitted_at": 0.18987942100011423,
+          "finished_at": 0.21575888100051088
+        },
+        {
+          "id": "5a3e82fe-07a9-4b79-957d-699496f37fd5",
+          "enqueue_to_start_ms": 26.081604999490082,
+          "commit_return_to_start_ms": 15.529048999269435,
+          "end_to_end_ms": 26.081787000293843,
+          "submitted_at": 0.18984077900040575,
+          "finished_at": 0.2159225660006996
+        },
+        {
+          "id": "8d552759-91ea-443c-8b23-54c2ffe631b3",
+          "enqueue_to_start_ms": 25.942878000023484,
+          "commit_return_to_start_ms": 15.328511000006984,
+          "end_to_end_ms": 25.94306300034077,
+          "submitted_at": 0.18972227700032818,
+          "finished_at": 0.21566534000066895
+        },
+        {
+          "id": "b545787b-aac0-47bf-8ecd-ad8238b0d898",
+          "enqueue_to_start_ms": 25.847937000435195,
+          "commit_return_to_start_ms": 15.553827000076126,
+          "end_to_end_ms": 25.848072000371758,
+          "submitted_at": 0.19014934999995603,
+          "finished_at": 0.2159974220003278
+        },
+        {
+          "id": "5efd19b0-2f27-4647-87e3-2d28385e3aa6",
+          "enqueue_to_start_ms": 23.724097999547666,
+          "commit_return_to_start_ms": 11.889983999935794,
+          "end_to_end_ms": 23.724322999441938,
+          "submitted_at": 0.21095714000057342,
+          "finished_at": 0.23468146300001536
+        },
+        {
+          "id": "2e10a7bf-ef1c-4d78-bdac-9f9c635a44cb",
+          "enqueue_to_start_ms": 23.106896000172128,
+          "commit_return_to_start_ms": 11.16749399989203,
+          "end_to_end_ms": 23.107185999833746,
+          "submitted_at": 0.21138504700047633,
+          "finished_at": 0.23449223300031008
+        },
+        {
+          "id": "68f9bb32-3e84-4d99-b3de-94cf7b5559dc",
+          "enqueue_to_start_ms": 23.745076000523113,
+          "commit_return_to_start_ms": 11.630133000835485,
+          "end_to_end_ms": 23.74519200020586,
+          "submitted_at": 0.2114684030002536,
+          "finished_at": 0.23521359500045946
+        },
+        {
+          "id": "f8128694-760b-419d-b276-9ca60d34db49",
+          "enqueue_to_start_ms": 23.276443999748153,
+          "commit_return_to_start_ms": 11.992171000201779,
+          "end_to_end_ms": 23.276552999959677,
+          "submitted_at": 0.211739848000434,
+          "finished_at": 0.23501640100039367
+        },
+        {
+          "id": "7860a0f7-2642-4bb5-83de-584fe354bc69",
+          "enqueue_to_start_ms": 26.62044499993499,
+          "commit_return_to_start_ms": 15.019705999293365,
+          "end_to_end_ms": 26.620528000421473,
+          "submitted_at": 0.2299779889999627,
+          "finished_at": 0.25659851700038416
+        },
+        {
+          "id": "bf2606ec-ca29-4cb5-8971-6eb11f2ea592",
+          "enqueue_to_start_ms": 26.633751000190387,
+          "commit_return_to_start_ms": 15.254255000400008,
+          "end_to_end_ms": 26.63388099972508,
+          "submitted_at": 0.2301389880003626,
+          "finished_at": 0.25677286900008767
+        },
+        {
+          "id": "81dd87fd-a41e-4856-8dd1-b4558483074e",
+          "enqueue_to_start_ms": 26.67186300004687,
+          "commit_return_to_start_ms": 15.244809000250825,
+          "end_to_end_ms": 26.672082000004593,
+          "submitted_at": 0.2300236950004546,
+          "finished_at": 0.2566957770004592
+        },
+        {
+          "id": "5e3f5d87-dadb-4f54-8fc4-f7c81824e494",
+          "enqueue_to_start_ms": 26.523073999669577,
+          "commit_return_to_start_ms": 14.868553000269458,
+          "end_to_end_ms": 26.52319999924657,
+          "submitted_at": 0.23031569000067975,
+          "finished_at": 0.2568388899999263
+        },
+        {
+          "id": "db0648fb-e0d2-4db0-8502-19a732854115",
+          "enqueue_to_start_ms": 30.699969999659515,
+          "commit_return_to_start_ms": 15.731910999420506,
+          "end_to_end_ms": 30.70019200004026,
+          "submitted_at": 0.24985336900044786,
+          "finished_at": 0.2805535610004881
+        },
+        {
+          "id": "56eaf618-35fe-4046-974c-56472f644455",
+          "enqueue_to_start_ms": 30.536328999914986,
+          "commit_return_to_start_ms": 16.043079000155558,
+          "end_to_end_ms": 30.53654399991501,
+          "submitted_at": 0.24978179300069314,
+          "finished_at": 0.28031833700060815
+        },
+        {
+          "id": "6c4c82c1-3ad5-4216-a63d-d62589e7bc2d",
+          "enqueue_to_start_ms": 30.080718999670353,
+          "commit_return_to_start_ms": 15.98516599915456,
+          "end_to_end_ms": 30.0809330001357,
+          "submitted_at": 0.2503607500002545,
+          "finished_at": 0.2804416830003902
+        },
+        {
+          "id": "2bc105df-dbac-414b-a189-bd126e42340b",
+          "enqueue_to_start_ms": 29.85898599945358,
+          "commit_return_to_start_ms": 15.779633999954967,
+          "end_to_end_ms": 29.859352999665134,
+          "submitted_at": 0.2502946170006908,
+          "finished_at": 0.2801539700003559
+        },
+        {
+          "id": "14e5b066-1faa-4d06-b54e-2609d360f6a1",
+          "enqueue_to_start_ms": 28.04481000021042,
+          "commit_return_to_start_ms": 13.272195000354259,
+          "end_to_end_ms": 28.04494199972396,
+          "submitted_at": 0.27226005700049427,
+          "finished_at": 0.30030499900021823
+        },
+        {
+          "id": "496a0924-d6c9-4203-81bc-025ab9ed5bf0",
+          "enqueue_to_start_ms": 27.7106379999168,
+          "commit_return_to_start_ms": 12.941715000124532,
+          "end_to_end_ms": 27.710817999832216,
+          "submitted_at": 0.27244474200051627,
+          "finished_at": 0.3001555600003485
+        },
+        {
+          "id": "f91fee9e-5685-419a-8ef8-c820cdf57dc7",
+          "enqueue_to_start_ms": 27.34467499976745,
+          "commit_return_to_start_ms": 12.477704999582784,
+          "end_to_end_ms": 27.344860999619414,
+          "submitted_at": 0.2727129410004636,
+          "finished_at": 0.30005780200008303
+        },
+        {
+          "id": "e7bcea54-1e71-43af-b3d8-b4dbb50ba867",
+          "enqueue_to_start_ms": 27.733524000723264,
+          "commit_return_to_start_ms": 12.531363000562123,
+          "end_to_end_ms": 27.733634000469465,
+          "submitted_at": 0.27250137600003654,
+          "finished_at": 0.300235010000506
+        },
+        {
+          "id": "5251f7d3-4a1c-4cfc-aed0-cf8761beaff5",
+          "enqueue_to_start_ms": 29.880490000323334,
+          "commit_return_to_start_ms": 18.852989000151865,
+          "end_to_end_ms": 29.880668000259902,
+          "submitted_at": 0.29533556400019734,
+          "finished_at": 0.32521623200045724
+        },
+        {
+          "id": "021fa73e-018f-4380-8f66-2e6b3c244400",
+          "enqueue_to_start_ms": 30.08196799964935,
+          "commit_return_to_start_ms": 19.657132999782334,
+          "end_to_end_ms": 30.08209099971282,
+          "submitted_at": 0.29555352100032906,
+          "finished_at": 0.3256356120000419
+        },
+        {
+          "id": "d8e24961-b776-47a3-9ffd-99cc3163a26b",
+          "enqueue_to_start_ms": 29.641523000464076,
+          "commit_return_to_start_ms": 19.265404000179842,
+          "end_to_end_ms": 29.64168400012568,
+          "submitted_at": 0.2956717170000047,
+          "finished_at": 0.3253134010001304
+        },
+        {
+          "id": "60f140f2-1b27-4841-bdf4-10867fc4ec28",
+          "enqueue_to_start_ms": 30.325435000122525,
+          "commit_return_to_start_ms": 19.58982899941475,
+          "end_to_end_ms": 30.32556000016484,
+          "submitted_at": 0.29589042299994617,
+          "finished_at": 0.326215983000111
+        },
+        {
+          "id": "9b0c90a9-e2b3-4ee9-a7e2-c40da633164b",
+          "enqueue_to_start_ms": 27.405715999520908,
+          "commit_return_to_start_ms": 14.443069999288127,
+          "end_to_end_ms": 27.405832999647828,
+          "submitted_at": 0.31286133200046606,
+          "finished_at": 0.3402671650001139
+        },
+        {
+          "id": "a502890a-c74f-44f4-a16b-f71e54c02f03",
+          "enqueue_to_start_ms": 27.410279999457998,
+          "commit_return_to_start_ms": 14.039949000107299,
+          "end_to_end_ms": 27.410423000219453,
+          "submitted_at": 0.3129263830005584,
+          "finished_at": 0.34033680600077787
+        },
+        {
+          "id": "9075c4ac-f72e-4bd3-891b-4c189a7efcee",
+          "enqueue_to_start_ms": 26.90652000001137,
+          "commit_return_to_start_ms": 14.760952999495203,
+          "end_to_end_ms": 26.9066680002652,
+          "submitted_at": 0.3132788769999024,
+          "finished_at": 0.3401855450001676
+        },
+        {
+          "id": "084cff5a-395d-49bc-b811-355a7cabfb90",
+          "enqueue_to_start_ms": 26.65712399993936,
+          "commit_return_to_start_ms": 13.583279000158655,
+          "end_to_end_ms": 26.657307999812474,
+          "submitted_at": 0.3134370090001539,
+          "finished_at": 0.3400943169999664
+        },
+        {
+          "id": "eacebb2e-1a59-4143-81e9-4c9f747904cd",
+          "enqueue_to_start_ms": 27.6740740000605,
+          "commit_return_to_start_ms": 13.508328999705554,
+          "end_to_end_ms": 27.674230000229727,
+          "submitted_at": 0.33317797200015775,
+          "finished_at": 0.3608522020003875
+        },
+        {
+          "id": "50180f9a-259f-418c-af70-7741a427678b",
+          "enqueue_to_start_ms": 27.048193000155152,
+          "commit_return_to_start_ms": 10.692493000533432,
+          "end_to_end_ms": 27.04853399973217,
+          "submitted_at": 0.33369133500036696,
+          "finished_at": 0.36073986900009913
+        },
+        {
+          "id": "0282edae-4359-4cf4-8e68-61c06ef73966",
+          "enqueue_to_start_ms": 27.378901999327354,
+          "commit_return_to_start_ms": 13.587368999651517,
+          "end_to_end_ms": 27.379021999877295,
+          "submitted_at": 0.33404214400070487,
+          "finished_at": 0.36142116600058216
+        },
+        {
+          "id": "184ce793-c569-4689-b2e2-485a4ac3be4c",
+          "enqueue_to_start_ms": 26.951339000333974,
+          "commit_return_to_start_ms": 13.535959000364528,
+          "end_to_end_ms": 26.95145699999557,
+          "submitted_at": 0.3341468850003366,
+          "finished_at": 0.3610983420003322
+        },
+        {
+          "id": "cc6fc10e-7c1d-4200-be77-8673e40c3250",
+          "enqueue_to_start_ms": 30.472198000097706,
+          "commit_return_to_start_ms": 21.960068000225874,
+          "end_to_end_ms": 30.472341999484343,
+          "submitted_at": 0.352679227000408,
+          "finished_at": 0.38315156899989233
+        },
+        {
+          "id": "f7e2a022-a513-4da5-b1eb-8340201b4424",
+          "enqueue_to_start_ms": 30.828728999949817,
+          "commit_return_to_start_ms": 21.620239000185393,
+          "end_to_end_ms": 30.828855999970983,
+          "submitted_at": 0.3528918750007506,
+          "finished_at": 0.38372073100072157
+        },
+        {
+          "id": "badb343c-26c1-49ca-8a4a-e4b94342377e",
+          "enqueue_to_start_ms": 30.432538999775716,
+          "commit_return_to_start_ms": 21.9493610002246,
+          "end_to_end_ms": 30.432665000262205,
+          "submitted_at": 0.35300698100036243,
+          "finished_at": 0.38343964600062463
+        },
+        {
+          "id": "05d5f56a-4660-4e28-8570-3179a4ed023f",
+          "enqueue_to_start_ms": 26.698565000515373,
+          "commit_return_to_start_ms": 10.20005900045362,
+          "end_to_end_ms": 26.69879800032504,
+          "submitted_at": 0.35635110000021086,
+          "finished_at": 0.3830498980005359
+        },
+        {
+          "id": "ac42f5b3-7b0d-41e3-bc1a-04f6c136d7ab",
+          "enqueue_to_start_ms": 33.033592999345274,
+          "commit_return_to_start_ms": 21.390912999777356,
+          "end_to_end_ms": 33.03372899972601,
+          "submitted_at": 0.3723325830005706,
+          "finished_at": 0.4053663120002966
+        },
+        {
+          "id": "546b06fc-1cbb-4b92-ba3f-2a80ab8312c9",
+          "enqueue_to_start_ms": 32.849901000190584,
+          "commit_return_to_start_ms": 21.90051500019763,
+          "end_to_end_ms": 32.8500340001483,
+          "submitted_at": 0.3726230920001399,
+          "finished_at": 0.4054731260002882
+        },
+        {
+          "id": "a7a03771-27ed-48c3-9053-d2df7cc85c62",
+          "enqueue_to_start_ms": 32.831655999871145,
+          "commit_return_to_start_ms": 21.764110000731307,
+          "end_to_end_ms": 32.831791999342386,
+          "submitted_at": 0.37272442800076533,
+          "finished_at": 0.4055562200001077
+        },
+        {
+          "id": "fa109839-5ce7-4362-a44c-0a13f989ed29",
+          "enqueue_to_start_ms": 29.395788999863726,
+          "commit_return_to_start_ms": 8.627420000266284,
+          "end_to_end_ms": 29.395919000307913,
+          "submitted_at": 0.3758802780002952,
+          "finished_at": 0.40527619700060313
+        },
+        {
+          "id": "bd3cd0db-098b-4e14-86e7-437561e989f5",
+          "enqueue_to_start_ms": 14.42228999985673,
+          "commit_return_to_start_ms": 8.637902999907965,
+          "end_to_end_ms": 14.422479999666393,
+          "submitted_at": 0.39075423200029036,
+          "finished_at": 0.40517671199995675
+        },
+        {
+          "id": "0c50f43b-6b61-4680-9a95-4249812446ee",
+          "enqueue_to_start_ms": 14.335163999930955,
+          "commit_return_to_start_ms": 8.988816999590199,
+          "end_to_end_ms": 14.3352879995291,
+          "submitted_at": 0.3913476300003822,
+          "finished_at": 0.4056829179999113
+        },
+        {
+          "id": "b3f89749-d4e9-4000-ab5e-4cbcf83f4be5",
+          "enqueue_to_start_ms": 14.679778999379778,
+          "commit_return_to_start_ms": 9.701300999950035,
+          "end_to_end_ms": 14.679883999633603,
+          "submitted_at": 0.3916137410005831,
+          "finished_at": 0.4062936250002167
+        },
+        {
+          "id": "b8724deb-12da-45aa-a9ac-194a55c25a8f",
+          "enqueue_to_start_ms": 23.331425999458588,
+          "commit_return_to_start_ms": 11.825998999484,
+          "end_to_end_ms": 23.331574999247096,
+          "submitted_at": 0.4009636690007028,
+          "finished_at": 0.4242952439999499
+        },
+        {
+          "id": "bea6e764-5731-460b-bed9-ff702105976b",
+          "enqueue_to_start_ms": 26.618937000421283,
+          "commit_return_to_start_ms": 12.533463999716332,
+          "end_to_end_ms": 26.619082000252092,
+          "submitted_at": 0.40602894499988906,
+          "finished_at": 0.43264802700014116
+        },
+        {
+          "id": "e1f6f402-769d-45c4-95d6-2f76ecf159d8",
+          "enqueue_to_start_ms": 17.803856000682572,
+          "commit_return_to_start_ms": 7.990525999957754,
+          "end_to_end_ms": 17.804045000048063,
+          "submitted_at": 0.40640110000003915,
+          "finished_at": 0.4242051450000872
+        },
+        {
+          "id": "e32a159b-25ec-4cde-b0b7-75beff790b6e",
+          "enqueue_to_start_ms": 26.419492999593785,
+          "commit_return_to_start_ms": 13.21091499994509,
+          "end_to_end_ms": 26.419597000312933,
+          "submitted_at": 0.40680123000038293,
+          "finished_at": 0.43322082700069586
+        },
+        {
+          "id": "5a82e3ab-140b-4be1-8348-d17c9c65df51",
+          "enqueue_to_start_ms": 27.317150000271795,
+          "commit_return_to_start_ms": 19.397187000322447,
+          "end_to_end_ms": 27.31725100056792,
+          "submitted_at": 0.4246797300002072,
+          "finished_at": 0.4519969810007751
+        },
+        {
+          "id": "4b139004-ed17-4c7d-8445-2043a76aa297",
+          "enqueue_to_start_ms": 27.08403199994791,
+          "commit_return_to_start_ms": 18.702944999859028,
+          "end_to_end_ms": 27.08417899975757,
+          "submitted_at": 0.42461550300049566,
+          "finished_at": 0.45169968200025323
+        },
+        {
+          "id": "e99be4aa-65b0-4357-ba3c-822a7ed03ab3",
+          "enqueue_to_start_ms": 36.67170500011707,
+          "commit_return_to_start_ms": 12.275731000045198,
+          "end_to_end_ms": 36.67188300005364,
+          "submitted_at": 0.4279301710002983,
+          "finished_at": 0.4646020540003519
+        },
+        {
+          "id": "3254f271-0171-4ab4-90ca-49af4ecac19d",
+          "enqueue_to_start_ms": 23.732173999633233,
+          "commit_return_to_start_ms": 18.163517999710166,
+          "end_to_end_ms": 23.73241599980247,
+          "submitted_at": 0.4278767860005246,
+          "finished_at": 0.45160920200032706
+        },
+        {
+          "id": "8cecceb3-bb88-4cc4-859b-a7989dd3d492",
+          "enqueue_to_start_ms": 24.26589500009868,
+          "commit_return_to_start_ms": 13.192389000323601,
+          "end_to_end_ms": 24.26604500033136,
+          "submitted_at": 0.44073150100030034,
+          "finished_at": 0.4649975460006317
+        },
+        {
+          "id": "f598b24f-4c51-454e-aeaf-2c0fd5d0af59",
+          "enqueue_to_start_ms": 35.42965599990566,
+          "commit_return_to_start_ms": 12.434390999260359,
+          "end_to_end_ms": 35.42980600013834,
+          "submitted_at": 0.4409457530000509,
+          "finished_at": 0.47637555900018924
+        },
+        {
+          "id": "bea8c2b8-7286-449b-bfde-ffd5adf0b792",
+          "enqueue_to_start_ms": 35.67156499957491,
+          "commit_return_to_start_ms": 24.248099000033108,
+          "end_to_end_ms": 35.67170599944802,
+          "submitted_at": 0.4410463210006128,
+          "finished_at": 0.47671802700006083
+        },
+        {
+          "id": "aed816cd-b559-44b6-91ef-86a2c5cf4f63",
+          "enqueue_to_start_ms": 31.255557999429584,
+          "commit_return_to_start_ms": 17.620734000047378,
+          "end_to_end_ms": 31.255795000106446,
+          "submitted_at": 0.46352602500064677,
+          "finished_at": 0.4947818200007532
+        },
+        {
+          "id": "71303624-6a5f-40e9-805d-8275cbe4cee8",
+          "enqueue_to_start_ms": 30.940134000047692,
+          "commit_return_to_start_ms": 18.37783999962994,
+          "end_to_end_ms": 30.94029100066109,
+          "submitted_at": 0.4640693920000558,
+          "finished_at": 0.4950096830007169
+        },
+        {
+          "id": "95ebf314-eff4-4dc1-87af-6668b56ec858",
+          "enqueue_to_start_ms": 30.607456000325328,
+          "commit_return_to_start_ms": 18.894270000600955,
+          "end_to_end_ms": 30.60765200007154,
+          "submitted_at": 0.4643299110002772,
+          "finished_at": 0.49493756300034875
+        },
+        {
+          "id": "03ee4f2d-f920-4c39-9b50-8cfdf95df2ba",
+          "enqueue_to_start_ms": 26.368374000412587,
+          "commit_return_to_start_ms": 18.218391000118572,
+          "end_to_end_ms": 26.368501000433753,
+          "submitted_at": 0.4687829750000674,
+          "finished_at": 0.49515147600050113
+        },
+        {
+          "id": "81536ef3-6db2-4998-84f4-332b4af9b77c",
+          "enqueue_to_start_ms": 35.516764000021794,
+          "commit_return_to_start_ms": 24.534564000532555,
+          "end_to_end_ms": 35.51688799961994,
+          "submitted_at": 0.4847447870006363,
+          "finished_at": 0.5202616750002562
+        },
+        {
+          "id": "904ead7f-45ec-4752-8db7-19ef8b93f6d0",
+          "enqueue_to_start_ms": 34.767215000101714,
+          "commit_return_to_start_ms": 25.069068999982846,
+          "end_to_end_ms": 34.76737700020749,
+          "submitted_at": 0.48519531000056304,
+          "finished_at": 0.5199626870007705
+        },
+        {
+          "id": "da896286-ce8f-498f-8cd9-c3404fddbdc5",
+          "enqueue_to_start_ms": 34.88779700001032,
+          "commit_return_to_start_ms": 25.072405000173603,
+          "end_to_end_ms": 34.88791499967192,
+          "submitted_at": 0.4852859440006796,
+          "finished_at": 0.5201738590003515
+        },
+        {
+          "id": "a4b0e7b3-155f-4cc6-9107-702dfa122cf4",
+          "enqueue_to_start_ms": 34.09434900004271,
+          "commit_return_to_start_ms": 12.7801439994073,
+          "end_to_end_ms": 34.094655999979295,
+          "submitted_at": 0.48575204799999483,
+          "finished_at": 0.5198467039999741
+        },
+        {
+          "id": "14a88542-c5d2-41df-a004-9bc523bb40b7",
+          "enqueue_to_start_ms": 32.510399999409856,
+          "commit_return_to_start_ms": 11.960357999669213,
+          "end_to_end_ms": 32.5105120000444,
+          "submitted_at": 0.5066073100006179,
+          "finished_at": 0.5391178220006623
+        },
+        {
+          "id": "8f1f93d4-8dbf-42ae-9415-870e05225215",
+          "enqueue_to_start_ms": 24.249349999990955,
+          "commit_return_to_start_ms": 11.146112999995239,
+          "end_to_end_ms": 24.249459999737155,
+          "submitted_at": 0.5069946480007275,
+          "finished_at": 0.5312441080004646
+        }
+      ],
+      "repeat": 0
+    },
+    {
+      "mode": "outbox",
+      "jobs": 100,
+      "offered_rate": null,
+      "relay_count": 1,
+      "worker_threads": 16,
+      "payload_bytes": 256,
+      "actor_seconds": 0,
+      "observation_seconds": 1.0592885930000193,
+      "jobs_per_second": 94.40298013291094,
+      "admitted_per_second": 237.19218644929904,
+      "enqueue_to_start_ms": {
+        "p50": 393.768,
+        "p95": 625.551,
+        "p99": 645.446
+      },
+      "end_to_end_ms": {
+        "p50": 393.768,
+        "p95": 625.552,
+        "p99": 645.446
+      },
+      "sql": {
+        "statements": 211,
+        "commits": 110
+      },
+      "sql_log_bytes": 950272,
+      "sql_container_cpu_percent_of_one_core": 32.02689073785259,
+      "cpu_window_seconds": 1.0882355169997027,
+      "business_probe": {
+        "transactions": 21,
+        "latency_ms": {
+          "p50": 13.181,
+          "p95": 21.249,
+          "p99": 22.239
+        },
+        "errors": 0
+      },
+      "lost": 0,
+      "duplicate_executions": 0,
+      "relay_stats": [
+        {
+          "claimed": 200,
+          "accepted": 200,
+          "unknown": 0,
+          "rejected": 0,
+          "settled": 200,
+          "stale": 0,
+          "lease_errors": 0,
+          "last_progress_monotonic": 7648.69552804
+        }
+      ],
+      "samples": [
+        {
+          "id": "bef26b75-2f09-4d80-8d22-8cf0bd44abea",
+          "enqueue_to_start_ms": 97.77357199982362,
+          "commit_return_to_start_ms": 80.40152200010198,
+          "end_to_end_ms": 97.77373299948522,
+          "submitted_at": 0.0002362850000281469,
+          "finished_at": 0.09801001799951337
+        },
+        {
+          "id": "ac6a8e24-5689-4fef-87f6-99e31a5514b5",
+          "enqueue_to_start_ms": 97.7949139996781,
+          "commit_return_to_start_ms": 80.66478799992183,
+          "end_to_end_ms": 97.79504899961466,
+          "submitted_at": 0.0005919949999224627,
+          "finished_at": 0.09838704399953713
+        },
+        {
+          "id": "c5e5cc22-5568-4b7f-8299-8df81e975586",
+          "enqueue_to_start_ms": 96.22665000006236,
+          "commit_return_to_start_ms": 80.22721500037733,
+          "end_to_end_ms": 96.22681000018929,
+          "submitted_at": 0.0019573199997466872,
+          "finished_at": 0.09818412999993598
+        },
+        {
+          "id": "0f6e5fad-2fc4-43f4-b091-0276f1425531",
+          "enqueue_to_start_ms": 96.50327100007416,
+          "commit_return_to_start_ms": 80.20453100016312,
+          "end_to_end_ms": 96.50338400024339,
+          "submitted_at": 0.0015997299997252412,
+          "finished_at": 0.09810311399996863
+        },
+        {
+          "id": "07215fc9-498e-4aba-a349-4ac77eaab12c",
+          "enqueue_to_start_ms": 80.06623999972362,
+          "commit_return_to_start_ms": 65.71011100004398,
+          "end_to_end_ms": 80.06634800040047,
+          "submitted_at": 0.018248843999572273,
+          "finished_at": 0.09831519199997274
+        },
+        {
+          "id": "c714f9bc-72c3-4518-9ad8-a2e984c644d1",
+          "enqueue_to_start_ms": 90.13434999997116,
+          "commit_return_to_start_ms": 74.65761999992537,
+          "end_to_end_ms": 90.13467299973854,
+          "submitted_at": 0.017776892999791016,
+          "finished_at": 0.10791156599952956
+        },
+        {
+          "id": "0ed83cf8-1763-4795-a80a-fcab499ac206",
+          "enqueue_to_start_ms": 79.90126099957706,
+          "commit_return_to_start_ms": 64.9763739993432,
+          "end_to_end_ms": 79.90147500004241,
+          "submitted_at": 0.01800910899964947,
+          "finished_at": 0.09791058399969188
+        },
+        {
+          "id": "d1e48979-c3a9-451b-b46d-3cccc2b2581d",
+          "enqueue_to_start_ms": 79.68407599946659,
+          "commit_return_to_start_ms": 65.06529699981911,
+          "end_to_end_ms": 79.68433199948777,
+          "submitted_at": 0.018094828999892343,
+          "finished_at": 0.09777916099938011
+        },
+        {
+          "id": "e0d8e949-89af-4b86-8539-701623f7d755",
+          "enqueue_to_start_ms": 130.24630099971546,
+          "commit_return_to_start_ms": 119.88224299966532,
+          "end_to_end_ms": 130.24657499954628,
+          "submitted_at": 0.032773337999969954,
+          "finished_at": 0.16301991299951624
+        },
+        {
+          "id": "729c7957-3117-425c-9d8e-716b1208bcfb",
+          "enqueue_to_start_ms": 129.78648399985104,
+          "commit_return_to_start_ms": 119.66794599993591,
+          "end_to_end_ms": 129.78666300023178,
+          "submitted_at": 0.032894521999878634,
+          "finished_at": 0.16268118500011042
+        },
+        {
+          "id": "e161fea1-d5f5-4ced-86ac-39ffecede32b",
+          "enqueue_to_start_ms": 129.40409300063038,
+          "commit_return_to_start_ms": 119.26672000026883,
+          "end_to_end_ms": 129.40445500044007,
+          "submitted_at": 0.03308635799930926,
+          "finished_at": 0.16249081299974932
+        },
+        {
+          "id": "8a5f2e0b-5dcc-4e08-9477-91119c44ea73",
+          "enqueue_to_start_ms": 142.84916599990538,
+          "commit_return_to_start_ms": 132.99295599972538,
+          "end_to_end_ms": 142.84939600020152,
+          "submitted_at": 0.03341152399934799,
+          "finished_at": 0.17626091999954951
+        },
+        {
+          "id": "67e6dbd1-5868-46d3-92b6-30a621076a02",
+          "enqueue_to_start_ms": 141.68127500033734,
+          "commit_return_to_start_ms": 122.85622299987153,
+          "end_to_end_ms": 141.68159200016817,
+          "submitted_at": 0.04304359699926863,
+          "finished_at": 0.1847251889994368
+        },
+        {
+          "id": "07d16016-e6c3-47ed-be08-826eaaa33702",
+          "enqueue_to_start_ms": 165.63734100054717,
+          "commit_return_to_start_ms": 147.84327400047914,
+          "end_to_end_ms": 165.63753700029338,
+          "submitted_at": 0.04345810899940261,
+          "finished_at": 0.209095645999696
+        },
+        {
+          "id": "c0f0d5be-9824-45fc-85fa-eca18ca78a84",
+          "enqueue_to_start_ms": 178.3957500001634,
+          "commit_return_to_start_ms": 160.5032460001894,
+          "end_to_end_ms": 178.39604199980386,
+          "submitted_at": 0.0435742459994799,
+          "finished_at": 0.22197028799928376
+        },
+        {
+          "id": "0644fb9c-43b4-4621-a3da-9f64f40965b4",
+          "enqueue_to_start_ms": 152.54786900004547,
+          "commit_return_to_start_ms": 134.59722599964152,
+          "end_to_end_ms": 152.54806299981283,
+          "submitted_at": 0.04337497399956192,
+          "finished_at": 0.19592303699937474
+        },
+        {
+          "id": "34b79e54-1c62-4c82-9fba-2ba80bd8d5d5",
+          "enqueue_to_start_ms": 185.49542500022653,
+          "commit_return_to_start_ms": 166.88996700031566,
+          "end_to_end_ms": 185.49582899959205,
+          "submitted_at": 0.06197989199972653,
+          "finished_at": 0.24747572099931858
+        },
+        {
+          "id": "d4e71e4a-cbe0-4a59-9350-a714fed6f18b",
+          "enqueue_to_start_ms": 173.36685200007196,
+          "commit_return_to_start_ms": 154.4232460000785,
+          "end_to_end_ms": 173.3669880004527,
+          "submitted_at": 0.06153844899927208,
+          "finished_at": 0.23490543699972477
+        },
+        {
+          "id": "e154440f-c14c-4d86-b5f3-592a0141f72f",
+          "enqueue_to_start_ms": 203.35769400026038,
+          "commit_return_to_start_ms": 184.61130500054423,
+          "end_to_end_ms": 203.35780400000658,
+          "submitted_at": 0.06163425199974881,
+          "finished_at": 0.2649920559997554
+        },
+        {
+          "id": "988c04fd-42f1-46ab-91d8-f95a9d6e6482",
+          "enqueue_to_start_ms": 193.55998299943167,
+          "commit_return_to_start_ms": 175.83192199981568,
+          "end_to_end_ms": 193.56031600000279,
+          "submitted_at": 0.06245350700010022,
+          "finished_at": 0.256013823000103
+        },
+        {
+          "id": "ca334c96-9b3a-4f7d-bb8e-34eb1fb59e73",
+          "enqueue_to_start_ms": 192.57800400009728,
+          "commit_return_to_start_ms": 175.18372500035184,
+          "end_to_end_ms": 192.5780980000127,
+          "submitted_at": 0.08023705499999778,
+          "finished_at": 0.27281515300001047
+        },
+        {
+          "id": "652f3f5b-7025-4a85-b485-db30b26ac74b",
+          "enqueue_to_start_ms": 217.71109300061653,
+          "commit_return_to_start_ms": 199.81800400000793,
+          "end_to_end_ms": 217.7112870003839,
+          "submitted_at": 0.08067146999928809,
+          "finished_at": 0.298382756999672
+        },
+        {
+          "id": "f9c604a3-5116-457a-add8-2571d73c05ba",
+          "enqueue_to_start_ms": 224.50881500026298,
+          "commit_return_to_start_ms": 206.76931500020146,
+          "end_to_end_ms": 224.50890300024184,
+          "submitted_at": 0.08103228399977525,
+          "finished_at": 0.3055411870000171
+        },
+        {
+          "id": "1cd3f1c4-d70a-4054-9604-abbe7da314d0",
+          "enqueue_to_start_ms": 204.33113899980526,
+          "commit_return_to_start_ms": 185.32698299986805,
+          "end_to_end_ms": 204.33133299957262,
+          "submitted_at": 0.08063946299989766,
+          "finished_at": 0.2849707959994703
+        },
+        {
+          "id": "c538209d-5007-4643-87b7-7846a6f8b912",
+          "enqueue_to_start_ms": 220.7194429993251,
+          "commit_return_to_start_ms": 197.68562899935205,
+          "end_to_end_ms": 220.71964299993851,
+          "submitted_at": 0.09826037099992391,
+          "finished_at": 0.3189800139998624
+        },
+        {
+          "id": "a92eb9f1-f71d-404b-8bfc-761b911d7960",
+          "enqueue_to_start_ms": 236.8365480006105,
+          "commit_return_to_start_ms": 214.0260070000295,
+          "end_to_end_ms": 236.8367320004836,
+          "submitted_at": 0.09893474899945431,
+          "finished_at": 0.3357714809999379
+        },
+        {
+          "id": "c1a8a6d9-ee4f-484a-b89b-85ca0e9cfd01",
+          "enqueue_to_start_ms": 228.81044600035239,
+          "commit_return_to_start_ms": 206.59227299984195,
+          "end_to_end_ms": 228.81070299990824,
+          "submitted_at": 0.09985423999933118,
+          "finished_at": 0.32866494299923943
+        },
+        {
+          "id": "7715b008-5206-4c28-8c95-22efcbe8a072",
+          "enqueue_to_start_ms": 251.66808100038907,
+          "commit_return_to_start_ms": 225.44533900054375,
+          "end_to_end_ms": 251.66837200049486,
+          "submitted_at": 0.10010423799940327,
+          "finished_at": 0.3517726099998981
+        },
+        {
+          "id": "a7253022-d275-4e0e-b600-ed4c8e12112d",
+          "enqueue_to_start_ms": 320.4859960005706,
+          "commit_return_to_start_ms": 305.87607300003583,
+          "end_to_end_ms": 320.4862200000207,
+          "submitted_at": 0.1216257569994923,
+          "finished_at": 0.442111976999513
+        },
+        {
+          "id": "b3581ff0-6a13-4730-a186-613cc2894d19",
+          "enqueue_to_start_ms": 312.8607449998526,
+          "commit_return_to_start_ms": 298.2936950002113,
+          "end_to_end_ms": 312.86095899940847,
+          "submitted_at": 0.12191126800007623,
+          "finished_at": 0.4347722269994847
+        },
+        {
+          "id": "173f49f7-9253-4881-860e-a4c340d35b3b",
+          "enqueue_to_start_ms": 312.5001569997039,
+          "commit_return_to_start_ms": 297.434073999284,
+          "end_to_end_ms": 312.5004129997251,
+          "submitted_at": 0.1221654849996412,
+          "finished_at": 0.4346658979993663
+        },
+        {
+          "id": "d4090ed5-e438-4fbd-be52-301e0217b9e0",
+          "enqueue_to_start_ms": 323.5919250000734,
+          "commit_return_to_start_ms": 314.0372829993794,
+          "end_to_end_ms": 323.5922470003061,
+          "submitted_at": 0.12678001999938715,
+          "finished_at": 0.45037226699969324
+        },
+        {
+          "id": "324066fc-e0ca-4bf7-a9bf-1e1ff535510a",
+          "enqueue_to_start_ms": 333.70830600051704,
+          "commit_return_to_start_ms": 318.4593980004138,
+          "end_to_end_ms": 333.70864700009406,
+          "submitted_at": 0.1366619009995702,
+          "finished_at": 0.47037054799966427
+        },
+        {
+          "id": "a6682dd7-2229-4e38-b1f6-11c293cd5995",
+          "enqueue_to_start_ms": 350.10180400058744,
+          "commit_return_to_start_ms": 335.1834029999736,
+          "end_to_end_ms": 350.10216499995295,
+          "submitted_at": 0.13679499399950146,
+          "finished_at": 0.4868971589994544
+        },
+        {
+          "id": "70c8ae8e-d17f-40da-8ae8-af994f4085e0",
+          "enqueue_to_start_ms": 322.4730619995171,
+          "commit_return_to_start_ms": 307.48146299993095,
+          "end_to_end_ms": 322.4732979997498,
+          "submitted_at": 0.13704955100001825,
+          "finished_at": 0.45952284899976803
+        },
+        {
+          "id": "d3504e54-efc4-4345-99d1-c61e3a24e5e8",
+          "enqueue_to_start_ms": 341.79108399985125,
+          "commit_return_to_start_ms": 326.74814999973023,
+          "end_to_end_ms": 341.7914080000628,
+          "submitted_at": 0.13738972999999532,
+          "finished_at": 0.4791811380000581
+        },
+        {
+          "id": "f8b9d1b0-5cc0-45ba-a157-2dbfbf765617",
+          "enqueue_to_start_ms": 369.7198039999421,
+          "commit_return_to_start_ms": 349.1575739999462,
+          "end_to_end_ms": 369.7199950001959,
+          "submitted_at": 0.15277801399952295,
+          "finished_at": 0.5224980089997189
+        },
+        {
+          "id": "89c80aa1-3f15-4c6c-ac19-dca32909ad2a",
+          "enqueue_to_start_ms": 342.16761399966344,
+          "commit_return_to_start_ms": 321.8924889997652,
+          "end_to_end_ms": 342.1678750000865,
+          "submitted_at": 0.1521986919997289,
+          "finished_at": 0.4943665669998154
+        },
+        {
+          "id": "79384c6f-865e-4ab3-b081-5e317c165894",
+          "enqueue_to_start_ms": 358.7924909998037,
+          "commit_return_to_start_ms": 337.116376999802,
+          "end_to_end_ms": 358.7927270000364,
+          "submitted_at": 0.15208810199965228,
+          "finished_at": 0.5108808289996887
+        },
+        {
+          "id": "49a1096b-0025-45e2-ad01-d0e75f23f094",
+          "enqueue_to_start_ms": 349.51494699998875,
+          "commit_return_to_start_ms": 329.78653500049404,
+          "end_to_end_ms": 349.5151600000099,
+          "submitted_at": 0.15291454199996224,
+          "finished_at": 0.5024297019999722
+        },
+        {
+          "id": "646b3edb-9f53-4c2b-b27d-28557ae63c59",
+          "enqueue_to_start_ms": 356.31410100086214,
+          "commit_return_to_start_ms": 336.4345210002284,
+          "end_to_end_ms": 356.3142210005026,
+          "submitted_at": 0.17274643399923661,
+          "finished_at": 0.5290606549997392
+        },
+        {
+          "id": "a84e9b54-ef6b-43f0-9677-cfad6fcb9877",
+          "enqueue_to_start_ms": 363.5689650000131,
+          "commit_return_to_start_ms": 343.67926200047805,
+          "end_to_end_ms": 363.56920399975934,
+          "submitted_at": 0.17339225799969427,
+          "finished_at": 0.5369614619994536
+        },
+        {
+          "id": "4a342c0a-8bc6-49bc-b1bc-1c424ab5136a",
+          "enqueue_to_start_ms": 371.6754860006404,
+          "commit_return_to_start_ms": 352.8581030004716,
+          "end_to_end_ms": 371.67576200045005,
+          "submitted_at": 0.17390592099945934,
+          "finished_at": 0.5455816829999094
+        },
+        {
+          "id": "feee9669-75e4-48a8-9d41-34c90c5ca9f0",
+          "enqueue_to_start_ms": 378.3475219997854,
+          "commit_return_to_start_ms": 358.8329009999143,
+          "end_to_end_ms": 378.34779399963736,
+          "submitted_at": 0.17382508199989388,
+          "finished_at": 0.5521728759995312
+        },
+        {
+          "id": "dfb004ea-2d5d-40aa-87cd-8be84a7db5bc",
+          "enqueue_to_start_ms": 378.0087139994066,
+          "commit_return_to_start_ms": 357.4373880001076,
+          "end_to_end_ms": 378.0090119998931,
+          "submitted_at": 0.19292296399999032,
+          "finished_at": 0.5709319759998834
+        },
+        {
+          "id": "13c858e3-31a1-4c16-9986-e82eb4a22887",
+          "enqueue_to_start_ms": 366.52264700023807,
+          "commit_return_to_start_ms": 345.9137589998136,
+          "end_to_end_ms": 366.52289599987853,
+          "submitted_at": 0.19301201599955675,
+          "finished_at": 0.5595349119994353
+        },
+        {
+          "id": "4fca9208-0827-467e-b8ad-decbc579ff93",
+          "enqueue_to_start_ms": 385.56874400001107,
+          "commit_return_to_start_ms": 365.64055100006954,
+          "end_to_end_ms": 385.56886199967266,
+          "submitted_at": 0.19345044999954553,
+          "finished_at": 0.5790193119992182
+        },
+        {
+          "id": "7aa4324e-f00b-4998-8358-82342658e0ec",
+          "enqueue_to_start_ms": 393.767991000459,
+          "commit_return_to_start_ms": 373.2277150002119,
+          "end_to_end_ms": 393.7682000005225,
+          "submitted_at": 0.19349103799959266,
+          "finished_at": 0.5872592380001151
+        },
+        {
+          "id": "31b93b3f-33ad-41e9-bd59-9662742e8d6e",
+          "enqueue_to_start_ms": 388.4694099997432,
+          "commit_return_to_start_ms": 372.0478519999233,
+          "end_to_end_ms": 388.4696650002297,
+          "submitted_at": 0.21355913899969892,
+          "finished_at": 0.6020288039999286
+        },
+        {
+          "id": "bf64c0da-a47d-4e26-8341-f11a2d0b6821",
+          "enqueue_to_start_ms": 396.04356000018015,
+          "commit_return_to_start_ms": 379.5096479998392,
+          "end_to_end_ms": 396.0438249996514,
+          "submitted_at": 0.21388060499975836,
+          "finished_at": 0.6099244299994098
+        },
+        {
+          "id": "57b61157-512c-405e-b59f-fb5acf9a7443",
+          "enqueue_to_start_ms": 380.1561540003604,
+          "commit_return_to_start_ms": 363.5764560003736,
+          "end_to_end_ms": 380.1563510005508,
+          "submitted_at": 0.21366930399926787,
+          "finished_at": 0.5938256549998187
+        },
+        {
+          "id": "69d94e49-6a04-48e3-aead-12f82ac0e652",
+          "enqueue_to_start_ms": 404.8949170000924,
+          "commit_return_to_start_ms": 389.13988700005575,
+          "end_to_end_ms": 404.89521400013473,
+          "submitted_at": 0.21431287599989446,
+          "finished_at": 0.6192080900000292
+        },
+        {
+          "id": "08d6d2ab-b3c7-4233-b566-c9111fbe2f1b",
+          "enqueue_to_start_ms": 418.8723620000019,
+          "commit_return_to_start_ms": 402.0103899993046,
+          "end_to_end_ms": 418.87279500042496,
+          "submitted_at": 0.23012682299940934,
+          "finished_at": 0.6489996179998343
+        },
+        {
+          "id": "e7c7ff12-cfe6-4db9-a2e2-d40957ca9894",
+          "enqueue_to_start_ms": 410.56617300000653,
+          "commit_return_to_start_ms": 393.94652800001495,
+          "end_to_end_ms": 410.5663899999854,
+          "submitted_at": 0.23019007199945918,
+          "finished_at": 0.6407564619994446
+        },
+        {
+          "id": "b632c40c-125c-48c8-8b07-86480a64fb83",
+          "enqueue_to_start_ms": 405.0405549996867,
+          "commit_return_to_start_ms": 387.92054199984705,
+          "end_to_end_ms": 405.0407449994964,
+          "submitted_at": 0.2304858580000655,
+          "finished_at": 0.6355266029995619
+        },
+        {
+          "id": "d709cd69-2011-4743-ada1-a03dbb4f2a9c",
+          "enqueue_to_start_ms": 396.2445249999291,
+          "commit_return_to_start_ms": 380.1096850002068,
+          "end_to_end_ms": 396.2447109997811,
+          "submitted_at": 0.23076792099982413,
+          "finished_at": 0.6270126319996052
+        },
+        {
+          "id": "6a07d4f1-d9dc-4ee3-84e8-a0f63d6e2f22",
+          "enqueue_to_start_ms": 418.8892379997924,
+          "commit_return_to_start_ms": 401.75456300039514,
+          "end_to_end_ms": 418.8895349998347,
+          "submitted_at": 0.24768976399991516,
+          "finished_at": 0.6665792989997499
+        },
+        {
+          "id": "4ade2ddb-ed61-4eb9-bc47-a88349c4f815",
+          "enqueue_to_start_ms": 436.5242189996934,
+          "commit_return_to_start_ms": 418.3926559999236,
+          "end_to_end_ms": 436.52456299969344,
+          "submitted_at": 0.24706451099973492,
+          "finished_at": 0.6835890739994284
+        },
+        {
+          "id": "ac5d0ee4-e295-4781-9929-96345fad5850",
+          "enqueue_to_start_ms": 408.0409400003191,
+          "commit_return_to_start_ms": 391.4277200001379,
+          "end_to_end_ms": 408.0413909996423,
+          "submitted_at": 0.24785382699974434,
+          "finished_at": 0.6558952179993867
+        },
+        {
+          "id": "9034fb68-b385-4899-92e2-893b700d8e99",
+          "enqueue_to_start_ms": 426.58976199982135,
+          "commit_return_to_start_ms": 410.1125529996352,
+          "end_to_end_ms": 426.58995100009633,
+          "submitted_at": 0.24806577599974844,
+          "finished_at": 0.6746557269998448
+        },
+        {
+          "id": "9743277b-bbd7-4964-984b-c76ba6fcb682",
+          "enqueue_to_start_ms": 443.03553299960186,
+          "commit_return_to_start_ms": 426.8024509992756,
+          "end_to_end_ms": 443.03579200004606,
+          "submitted_at": 0.2647491589996207,
+          "finished_at": 0.7077849509996668
+        },
+        {
+          "id": "71224807-2a74-4fba-8ead-21a3ed02b072",
+          "enqueue_to_start_ms": 427.39571499987505,
+          "commit_return_to_start_ms": 411.15452899975935,
+          "end_to_end_ms": 427.3959680003827,
+          "submitted_at": 0.26458829999955924,
+          "finished_at": 0.691984267999942
+        },
+        {
+          "id": "00a780dd-746e-419e-bce8-55ed61553f0d",
+          "enqueue_to_start_ms": 455.19651700033137,
+          "commit_return_to_start_ms": 439.6057399999336,
+          "end_to_end_ms": 455.1968800005852,
+          "submitted_at": 0.26515690099950007,
+          "finished_at": 0.7203537810000853
+        },
+        {
+          "id": "ca53947a-e4c8-4deb-b951-3f6ead3ad74c",
+          "enqueue_to_start_ms": 435.0373959996432,
+          "commit_return_to_start_ms": 418.85272699983034,
+          "end_to_end_ms": 435.0376519996644,
+          "submitted_at": 0.2653902909996759,
+          "finished_at": 0.7004279429993403
+        },
+        {
+          "id": "484ee8e9-89e3-4b4e-8799-be1e4b613c32",
+          "enqueue_to_start_ms": 444.1480280001997,
+          "commit_return_to_start_ms": 427.9110799998307,
+          "end_to_end_ms": 444.1482980000728,
+          "submitted_at": 0.28133546999924874,
+          "finished_at": 0.7254837679993216
+        },
+        {
+          "id": "41c25de1-df61-438d-9283-edc9db68aac3",
+          "enqueue_to_start_ms": 452.4741039995206,
+          "commit_return_to_start_ms": 435.89043599968136,
+          "end_to_end_ms": 452.474326999436,
+          "submitted_at": 0.28092310600004566,
+          "finished_at": 0.7333974329994817
+        },
+        {
+          "id": "fd681038-1e35-4b48-89af-edc9d4fd722b",
+          "enqueue_to_start_ms": 460.56722399953287,
+          "commit_return_to_start_ms": 444.26175899934606,
+          "end_to_end_ms": 460.56755500012514,
+          "submitted_at": 0.28137025799969706,
+          "finished_at": 0.7419378129998222
+        },
+        {
+          "id": "b7ede91a-862b-4343-bd14-bddf897afb10",
+          "enqueue_to_start_ms": 475.0304419994791,
+          "commit_return_to_start_ms": 459.3448929999795,
+          "end_to_end_ms": 475.03068599962717,
+          "submitted_at": 0.2817510049999328,
+          "finished_at": 0.7567816909995599
+        },
+        {
+          "id": "ed769c71-fd9b-4fd9-873e-5325f8011335",
+          "enqueue_to_start_ms": 486.69277699991653,
+          "commit_return_to_start_ms": 469.99056999993627,
+          "end_to_end_ms": 486.69304000031843,
+          "submitted_at": 0.29762649799977225,
+          "finished_at": 0.7843195380000907
+        },
+        {
+          "id": "2ffc228f-f088-44d8-910c-0ec75ed876e3",
+          "enqueue_to_start_ms": 477.41966399917146,
+          "commit_return_to_start_ms": 462.2225809998781,
+          "end_to_end_ms": 477.4199249995945,
+          "submitted_at": 0.29890203200011456,
+          "finished_at": 0.7763219569997091
+        },
+        {
+          "id": "cba33de1-7f06-4c85-bbf2-2683bfe8f4d1",
+          "enqueue_to_start_ms": 469.75739400022576,
+          "commit_return_to_start_ms": 453.5108220006805,
+          "end_to_end_ms": 469.7576709995701,
+          "submitted_at": 0.2977629449997039,
+          "finished_at": 0.767520615999274
+        },
+        {
+          "id": "fbff5031-ebb5-4d38-8f95-bc98670a0399",
+          "enqueue_to_start_ms": 493.50772900015727,
+          "commit_return_to_start_ms": 477.94834500018624,
+          "end_to_end_ms": 493.5079999995651,
+          "submitted_at": 0.2981411279997701,
+          "finished_at": 0.7916491279993352
+        },
+        {
+          "id": "57989496-89dd-4c77-a791-7293a0ae35bf",
+          "enqueue_to_start_ms": 517.7088780001213,
+          "commit_return_to_start_ms": 502.2870499997225,
+          "end_to_end_ms": 517.709179999656,
+          "submitted_at": 0.31394618899958004,
+          "finished_at": 0.8316553689992361
+        },
+        {
+          "id": "01d5df6f-d3ba-4fd7-8108-f30adeae4ef7",
+          "enqueue_to_start_ms": 485.60837599961815,
+          "commit_return_to_start_ms": 471.6622019996066,
+          "end_to_end_ms": 485.6084909997662,
+          "submitted_at": 0.3143724100000327,
+          "finished_at": 0.7999809009997989
+        },
+        {
+          "id": "27ccb3d1-ee56-4ec3-a630-9decbdbcc6ae",
+          "enqueue_to_start_ms": 508.37896700068086,
+          "commit_return_to_start_ms": 494.05345800005307,
+          "end_to_end_ms": 508.37923400013096,
+          "submitted_at": 0.31418577399927017,
+          "finished_at": 0.8225650079994011
+        },
+        {
+          "id": "0ea9b750-1815-4654-be9c-4ad8df921761",
+          "enqueue_to_start_ms": 495.54010200063203,
+          "commit_return_to_start_ms": 481.4480610002647,
+          "end_to_end_ms": 495.54042400086473,
+          "submitted_at": 0.3144952939992436,
+          "finished_at": 0.8100357180001083
+        },
+        {
+          "id": "cdab5279-c376-4493-a3cd-2d6293645cc8",
+          "enqueue_to_start_ms": 525.3008700001374,
+          "commit_return_to_start_ms": 507.92835999982344,
+          "end_to_end_ms": 525.3011369995875,
+          "submitted_at": 0.3290693649996683,
+          "finished_at": 0.8543705019992558
+        },
+        {
+          "id": "4f88ec91-cb32-4530-bbef-e11d693e4635",
+          "enqueue_to_start_ms": 510.3118130000439,
+          "commit_return_to_start_ms": 492.03768799998215,
+          "end_to_end_ms": 510.3121269994517,
+          "submitted_at": 0.32876119499997003,
+          "finished_at": 0.8390733219994218
+        },
+        {
+          "id": "82daf552-06c0-4c00-b3f6-57a9c5f93bd8",
+          "enqueue_to_start_ms": 517.2982040003262,
+          "commit_return_to_start_ms": 499.52900700009195,
+          "end_to_end_ms": 517.2983070006012,
+          "submitted_at": 0.32885830199938937,
+          "finished_at": 0.8461566089999906
+        },
+        {
+          "id": "8651577c-9c5d-4711-a625-fcf8ee3166ea",
+          "enqueue_to_start_ms": 531.6959080000743,
+          "commit_return_to_start_ms": 514.2733559996486,
+          "end_to_end_ms": 531.6962229999262,
+          "submitted_at": 0.3294228779996047,
+          "finished_at": 0.8611191009995309
+        },
+        {
+          "id": "4f598d4a-c796-49c3-ac2d-9ac2575ad80d",
+          "enqueue_to_start_ms": 541.0716050000701,
+          "commit_return_to_start_ms": 524.9923159999526,
+          "end_to_end_ms": 541.0718860002817,
+          "submitted_at": 0.34731996299979073,
+          "finished_at": 0.8883918490000724
+        },
+        {
+          "id": "d1949c9c-0abd-4153-b3ed-4cbb57a8d503",
+          "enqueue_to_start_ms": 535.225970999818,
+          "commit_return_to_start_ms": 518.1495019996873,
+          "end_to_end_ms": 535.2262400001564,
+          "submitted_at": 0.34672916999988956,
+          "finished_at": 0.881955410000046
+        },
+        {
+          "id": "a17a70e3-15f6-4cef-8726-db63b25b1f9f",
+          "enqueue_to_start_ms": 549.8301199995694,
+          "commit_return_to_start_ms": 532.7821009996114,
+          "end_to_end_ms": 549.8303369995483,
+          "submitted_at": 0.34707878900007927,
+          "finished_at": 0.8969091259996276
+        },
+        {
+          "id": "c9c7d4f9-5009-4471-b579-d83662e7b0ec",
+          "enqueue_to_start_ms": 525.9947779995855,
+          "commit_return_to_start_ms": 509.4816679993528,
+          "end_to_end_ms": 525.9951170000932,
+          "submitted_at": 0.34721559599984175,
+          "finished_at": 0.8732107129999349
+        },
+        {
+          "id": "199a7cd5-1a8e-48f9-b150-1589154cf559",
+          "enqueue_to_start_ms": 568.9000279999163,
+          "commit_return_to_start_ms": 554.6655839998493,
+          "end_to_end_ms": 568.9002130002336,
+          "submitted_at": 0.3636591509994105,
+          "finished_at": 0.9325593639996441
+        },
+        {
+          "id": "06965712-7ec4-44ff-bfb7-2d31c3a78933",
+          "enqueue_to_start_ms": 541.3742860000639,
+          "commit_return_to_start_ms": 527.5340520001919,
+          "end_to_end_ms": 541.3745490004658,
+          "submitted_at": 0.3638565249993917,
+          "finished_at": 0.9052310739998575
+        },
+        {
+          "id": "f6e70ea7-6dcb-4cb9-8862-63bd49985fe9",
+          "enqueue_to_start_ms": 549.0773900000931,
+          "commit_return_to_start_ms": 535.8849369995369,
+          "end_to_end_ms": 549.0776810001989,
+          "submitted_at": 0.36435163899932377,
+          "finished_at": 0.9134293199995227
+        },
+        {
+          "id": "54a73ab4-8fe7-48f4-8b83-ad60e9b9f2c1",
+          "enqueue_to_start_ms": 561.5153270000519,
+          "commit_return_to_start_ms": 547.9578710001078,
+          "end_to_end_ms": 561.5156439998827,
+          "submitted_at": 0.3641970509997918,
+          "finished_at": 0.9257126949996746
+        },
+        {
+          "id": "34123d6d-6389-4036-bb25-9f39b296200d",
+          "enqueue_to_start_ms": 591.8930429998,
+          "commit_return_to_start_ms": 574.8506159998215,
+          "end_to_end_ms": 591.8932969998423,
+          "submitted_at": 0.37758663299973705,
+          "finished_at": 0.9694799299995793
+        },
+        {
+          "id": "b68c51d0-669c-4d20-ab8b-c3d97be00ab5",
+          "enqueue_to_start_ms": 563.6737969998649,
+          "commit_return_to_start_ms": 546.8695709996609,
+          "end_to_end_ms": 563.6740869995265,
+          "submitted_at": 0.3780311709997477,
+          "finished_at": 0.9417052579992742
+        },
+        {
+          "id": "bcb80095-bb4b-4dd5-a727-c082403e8dc9",
+          "enqueue_to_start_ms": 572.4380310002743,
+          "commit_return_to_start_ms": 555.3840820002733,
+          "end_to_end_ms": 572.4382630005493,
+          "submitted_at": 0.3778531239995573,
+          "finished_at": 0.9502913870001066
+        },
+        {
+          "id": "3c0428d0-dbe4-41c0-be3d-644566b06bc4",
+          "enqueue_to_start_ms": 578.2013440002629,
+          "commit_return_to_start_ms": 562.3929470002622,
+          "end_to_end_ms": 578.2015459999457,
+          "submitted_at": 0.3789029589997881,
+          "finished_at": 0.9571045049997338
+        },
+        {
+          "id": "599169e6-7fe4-47e7-a553-0d967cc24738",
+          "enqueue_to_start_ms": 613.0707920001441,
+          "commit_return_to_start_ms": 602.7265210004771,
+          "end_to_end_ms": 613.0710609995731,
+          "submitted_at": 0.39503080299982685,
+          "finished_at": 1.0081018639994
+        },
+        {
+          "id": "7ec39b80-2b96-49ec-9099-8073cffb61a3",
+          "enqueue_to_start_ms": 625.5514829999811,
+          "commit_return_to_start_ms": 615.5211260002034,
+          "end_to_end_ms": 625.5517409999811,
+          "submitted_at": 0.39515302299969335,
+          "finished_at": 1.0207047639996745
+        },
+        {
+          "id": "81b9bb67-410d-431b-9e3b-7ff1a9d343ad",
+          "enqueue_to_start_ms": 613.3763170000748,
+          "commit_return_to_start_ms": 603.2411329997558,
+          "end_to_end_ms": 613.3765090007728,
+          "submitted_at": 0.39496054599931085,
+          "finished_at": 1.0083370550000836
+        },
+        {
+          "id": "55303ba6-2580-4b59-9023-8b76523fbb3e",
+          "enqueue_to_start_ms": 632.3635130002003,
+          "commit_return_to_start_ms": 622.1023690004586,
+          "end_to_end_ms": 632.3638020003273,
+          "submitted_at": 0.395190860999719,
+          "finished_at": 1.0275546630000463
+        },
+        {
+          "id": "6431add3-146b-4600-b804-838e016a349c",
+          "enqueue_to_start_ms": 645.445584999834,
+          "commit_return_to_start_ms": 629.5441249994838,
+          "end_to_end_ms": 645.4458690004685,
+          "submitted_at": 0.4052726829995663,
+          "finished_at": 1.0507185520000348
+        },
+        {
+          "id": "5cb17e25-add0-45e3-aa33-c068b8e8c072",
+          "enqueue_to_start_ms": 630.4272309998851,
+          "commit_return_to_start_ms": 614.9753979998422,
+          "end_to_end_ms": 630.4276800001389,
+          "submitted_at": 0.40554762899955676,
+          "finished_at": 1.0359753089996957
+        },
+        {
+          "id": "ec5e4141-0526-4cb1-bec9-5dc59ac96ea1",
+          "enqueue_to_start_ms": 653.4158800004661,
+          "commit_return_to_start_ms": 638.2231540001158,
+          "end_to_end_ms": 653.4160730006988,
+          "submitted_at": 0.4058725199993205,
+          "finished_at": 1.0592885930000193
+        },
+        {
+          "id": "0d6dc9e1-6e2f-4414-8582-9f18021b92ff",
+          "enqueue_to_start_ms": 638.1289830005699,
+          "commit_return_to_start_ms": 622.6782040002945,
+          "end_to_end_ms": 638.129236000168,
+          "submitted_at": 0.4056665399994017,
+          "finished_at": 1.0437957759995697
+        }
+      ],
+      "repeat": 0
+    }
+  ],
+  "business_baseline": {
+    "transactions": 40,
+    "latency_ms": {
+      "p50": 7.838,
+      "p95": 14.053,
+      "p99": 15.294
+    },
+    "errors": 0
+  }
+}

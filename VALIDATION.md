@@ -1,6 +1,6 @@
 # Alpha validation record
 
-Date: 2026-12-01. This is initial correctness evidence, not production certification or a performance benchmark. The library is an unpublished local prototype.
+Date: 2026-12-01. This section records the initial alpha correctness suite. A subsequent [live failure/performance campaign](validation/LIVE_REPORT.md) adds direct process/network/restart tests and measured performance. The library remains an unpublished alpha, not production certified.
 
 ## Environment
 
@@ -44,9 +44,9 @@ The [source manifest](validation/manifest.json) hashes the tested implementation
 
 ## Not established
 
-No actual relay process kill, SQL/Redis restart, one-way network loss, host power loss, HA failover, Azure SQL deployment or long-running soak was performed. The interrupted-settlement test raises at the boundary; it is not an OS-level crash test. Redis data-loss testing deletes only an isolated namespace; it is not a failover test.
+The initial suite above used simulated interrupted settlement and namespace deletion. The subsequent live campaign adds actual producer/relay SIGKILL, SIGTERM, one-way Redis response loss, TCP interruption, persistent service restarts, a 60,000-task offered-load run and a COE reference. See its separate report and source/evidence manifest; these are not retroactively counted as initial-suite tests.
 
-There are no new throughput or P95/P99 measurements. Two commits per batch verifies transaction count for that test, not total server operations, log bytes or a promised speedup. The prior `dramatiq-mssql` broker benchmarks compare different lifecycles and cannot be reused as this library's performance numbers.
+Host power loss, HA failover, Azure SQL deployment, cross-host performance and worker process death during an actor remain unverified. Initial two-commits-per-batch evidence is not a promised fixed per-task cost; the follow-up measures batch utilization and database interference. Its richer COE lifecycle reference is explicitly separated from native transport measurements.
 
 PostgreSQL, RabbitMQ, async SQLAlchemy, execution recovery, transparent actor capture, middleware/version matrices and production migration tooling remain future gates. SQL Server validation does not prove Azure SQL behavior. The private SQLAlchemy 2.0 Session-bind guard is deliberately fail-closed and needs compatibility validation before widening the dependency range.
 

@@ -42,8 +42,8 @@ COE must retain its generation ownership, execution recovery and chat replay pol
 
 ## Next gates
 
-1. Fault-inject actual process termination, network interruption and SQL/Redis restart; current tests simulate an interrupted settlement by raising at the boundary.
-2. Measure sustainable throughput, latency and business-database interference using equivalent persistence profiles. No new performance numbers are claimed yet.
+1. Extend the [completed local live fault tests](validation/LIVE_REPORT.md) to HA/failover and broader transaction boundaries. Producer/relay SIGKILL, SIGTERM, TCP loss and SQL/Redis restarts now have direct evidence.
+2. Improve paced throughput and choose an explicit latency SLO. The live comparison now includes latency/backlog, SQL operations, physical log writes and a concurrent business probe; one relay did not sustain the tested 100/s load.
 3. Harden schema evolution, inspect/replay tooling, payload configuration consistency, metrics, backlog admission policy and relay fairness.
 4. Validate actual Azure SQL Database and supported Python/Dramatiq versions, then add PostgreSQL and confirmed RabbitMQ adapters.
 5. Add async SQLAlchemy only with an awaited API and cancellation tests. Investigate scoped send capture and tracked execution separately.

@@ -4,6 +4,12 @@ An **unpublished alpha prototype** for transactional task publication through na
 
 This implements publication-only Mode B from the architecture investigation. It does not implement recoverable execution, exactly-once effects, PostgreSQL, RabbitMQ, async SQLAlchemy, or transparent actor `.send()` capture. The existing `dramatiq-mssql` direct SQL broker remains a separate package.
 
+## Live validation follow-up
+
+The [live validation report](validation/LIVE_REPORT.md) records real producer/relay process death, TCP interruptions, SQL/Redis restarts, a multi-process relay workload, and comparisons against AOF Redis and COE's richer lifecycle. Raw observations, SQL/CPU/log counters, backlog and reproduction scripts are retained.
+
+All 60,000 tasks completed in the long test, but **one relay did not sustain 100 jobs/s**: it accumulated roughly a two-minute pickup tail. A short three-relay comparison improved latency at additional SQL cost. These findings are reasons to keep the package an alpha and profile bounded publication concurrency before deployment. COE's existing execution safeguards remain necessary.
+
 ## Install locally
 
 Python 3.10+ is targeted; validation currently covers Python 3.13 with Dramatiq 2.0.0, SQLAlchemy 2.0.45 and pyodbc 5.3.0. Other Python versions are unverified. Dramatiq and SQLAlchemy are conservatively restricted to 2.0.x pending compatibility testing.

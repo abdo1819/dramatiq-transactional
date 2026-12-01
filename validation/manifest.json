@@ -1,6 +1,6 @@
 {
   "recorded_on": "2026-12-01",
-  "scope": "Alpha correctness tests; no performance or managed-service certification",
+  "scope": "Initial alpha runtime/tests evidence. Documentation hashes updated after the separate live campaign; expanded evidence is in validation/live-results/manifest.json.",
   "files": [
     {
       "path": ".github/workflows/tests.yml",
@@ -8,19 +8,19 @@
     },
     {
       "path": "DESIGN.md",
-      "sha256": "851df9209e82dcd9aec3e871f5a3d2be7bd27fdc88a494b5a6caa1f0f06d39ac"
+      "sha256": "733b1cac335d518b1107f971f3e59e2a35f4c36446e47495e6077e057e39b893"
     },
     {
       "path": "MANIFEST.in",
-      "sha256": "d4e53a85760706feed61772db6552a0960e70b3633140c75ce40ee9c0a2f8855"
+      "sha256": "d9533d00f00c5ae50be26841f8296f6f178ae33cb07a06f631c283582add6686"
     },
     {
       "path": "README.md",
-      "sha256": "7ed146f802935f32bde2854ca12b9001debd96253e9a51988b8f4fcf31425ee5"
+      "sha256": "bf7d06988609905ac91e73ff6d40894d6c0cafcb319fdbd73c17b44bd600ea5d"
     },
     {
       "path": "VALIDATION.md",
-      "sha256": "86267515847ae4422cff9e39068fe8e87040c597adbc8a84e61a7725a3104e08"
+      "sha256": "c6da41990db502cb2f10bec54efddb129e9d7e6e91492fd02f5a777fae358bff"
     },
     {
       "path": "dramatiq_transactional/__init__.py",
